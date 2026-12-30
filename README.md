@@ -2,6 +2,8 @@
 
 Copiloto para planificar y seguir la reforma de tu casa: plano 2D y 3D, electricidad, fontanería, presupuesto, plan de obra y un asistente que cita sus fuentes. Funciona sin conexión y guarda todo en tu dispositivo.
 
+**[Abrir la aplicación en el navegador](https://mitxu73-arch.github.io/reforma-copilot/)**, sin instalar nada ni crear una cuenta. Tus datos se quedan en tu dispositivo.
+
 > **Información orientativa, no sustituye a un profesional.** En España, la instalación eléctrica y la de gas deben ejecutarlas y certificarlas empresas habilitadas. No toques un muro sin que un técnico confirme que no es de carga.
 
 ![Salón del piso de ejemplo, amueblado con un toque y dibujado en el propio dispositivo](docs/img/salon.jpg)
