@@ -5,7 +5,7 @@ import type { Proyecto } from '../../dominio/tipos';
 import type { Compartido } from './Escena3D';
 
 export function Minimapa({ k, p, est, ir }: { k: Compartido; p: Proyecto; est: string; ir: (id: string) => void }) {
-  const yo = useRef<SVGGElement>(null), l = limites({ ...p, fondo: null });
+  const yo = useRef<SVGGElement>(null), l = limites({ ...p, fondo: null, muebles: [] });
   useEffect(() => { k.alMover = (q, g) => yo.current?.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${(-g * 180) / Math.PI})`); k.despertar?.(); return () => { k.alMover = undefined; }; }, [k]);
   if (!l) return null; const w = l.x1 - l.x0 + 0.4, h = l.y1 - l.y0 + 0.4, f = Math.min(96 / w, 128 / h);
   // Es un atajo para el dedo: con teclado se cambia de habitación en los botones de arriba.

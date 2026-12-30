@@ -47,7 +47,7 @@ export function proyectoEjemplo(d: DatosNuevo): Proyecto {
     const f = ficha(tipo);
     p.muebles.push({ id: nuevoId(), tipo, x, y, ancho: f.ancho, fondo: f.fondo, alto: f.alto, rot, ...extra });
   };
-  m('sofa', 2.2, 3.3); m('tv', 2.2, 0.4, 180); m('mesa', 3.6, 4.7, 90); m('silla', 2.85, 4.5, 90); m('silla', 4.3, 4.5, 270);
+  m('sofa', 2.2, 3.3); m('tv', 2.2, 0.4, 180); m('mesa', 3.6, 5.1, 90); m('silla', 2.85, 5.1, 90); m('silla', 4.3, 5.1, 270);
   m('fregadero', 4.2, 6.65); m('lavavajillas', 3.5, 6.65); m('lavadora', 2.9, 6.65); m('cocina', 2.2, 6.65); m('mueble-bajo', 1.2, 6.65); m('frigorifico', 0.5, 5.5, 90);
   m('cama-doble', 7.6, 1.2, 180); m('armario', 5.2, 1.2, 90); m('cama', 8.8, 5.9); m('escritorio', 7.7, 6.65);
   m('ducha', 5.35, 6.35, 0, { ancho: 0.8 }); m('inodoro', 5.2, 5.2, 90); m('lavabo', 6.45, 5.2, 270); m('bajante', 4.95, 5.6); m('termo', 0.35, 4.75); m('llave', 0.25, 5.0);

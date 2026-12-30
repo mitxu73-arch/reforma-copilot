@@ -1,13 +1,13 @@
 /** Diseño de interiores en 3D: habitaciones, estilos, muebles que se mueven con el dedo, colores y foto. */
 import { Canvas } from '@react-three/fiber';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Armchair, Bookmark, Clapperboard, Grid2x2, ScanLine, Sofa, Shapes, Camera, Check, Copy, Droplets, Footprints, Glasses, Paintbrush, Palette, RotateCw, Ruler, SlidersHorizontal, Sparkles, Trash2, WandSparkles, X, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Armchair, Bookmark, Clapperboard, Grid2x2, ScanLine, Sofa, Shapes, Camera, Check, Copy, Droplets, Footprints, Glasses, Paintbrush, Palette, RotateCw, Ruler, SlidersHorizontal, Sparkles, Trash2, WandSparkles, X, Zap, type LucideIcon, SquareArrowDownLeft } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import * as THREE from 'three';
 import { useAlmacen } from '../../datos/almacen';
 import { alturaDe, CATALOGO, COLOR_RED, ficha, GRUPOS, NOMBRE_RED, NOMBRE_SUELO, textoSobre, type Grupo } from '../../dominio/catalogo';
 import { guardarDiseno, disenoActual, MAX_DISENOS, ponerDiseno } from '../../dominio/disenos';
-import { encajarMueble, mejorSitio, revisarDiseno } from '../../dominio/diseno';
+import { encajarMueble, mejorSitio, meterDentro, moverMueble, mueblesFuera, revisarDiseno } from '../../dominio/diseno';
 import { aplicarEstilo, ESTILOS, estiloDe, PRINCIPAL, type Estilo } from '../../dominio/estilos';
 import { area, centroide, estanciaEn, limites, rectangulo, redondear } from '../../dominio/geometria';
 import { ACABADOS, FAMILIA, MADERAS, modeloDe, MODELOS, nombreParte, type Acabado, type Parte } from '../../dominio/modelos';
@@ -45,7 +45,7 @@ export default function Vista3D() {
   const [foto, setFoto] = useState<{ avance: number; url?: string; blob?: Blob } | null>(null), [hecho, setHecho] = useState<Hecho[] | null>(null), [grupo, setGrupo] = useState<Grupo>('estar'), mando = useRef<Mando>({ av: 0, lat: 0 }), techos = useRef<THREE.Group>(null), muros = useRef<THREE.Group>(null), piezas = useRef<THREE.Group>(null), [apaisada, setApaisada] = useState(true), haciendo = useRef(false), zona = useRef<HTMLDivElement>(null), [eligiendo, setEligiendo] = useState(false), [gafas, setGafas] = useState<{ modo: Modo; lentes: number; sinSensor: boolean; cuenta: number } | null>(null);
   const sel = s.seleccion?.col === 'muebles' ? p.muebles.find((m) => m.id === s.seleccion!.id) : undefined, sala = p.estancias.find((x) => x.id === est), dentro = !!sala;
   const setEst = (id: string) => { ultima = id; setEstado(id); setVuelta((n) => n + 1); s.seleccionar(null); };
-  const e = useMemo(() => escenaEnPaso(p, paso), [p, paso]), verLuz = e.instalaciones && (luz || paso === 3), verAgua = e.instalaciones && (agua || paso === 3), verInst = verLuz || verAgua, l = useMemo(() => { const { fondo: _, ...q } = p; return limites({ ...q, fondo: null }); }, [p]);
+  const e = useMemo(() => escenaEnPaso(p, paso), [p, paso]), verLuz = e.instalaciones && (luz || paso === 3), verAgua = e.instalaciones && (agua || paso === 3), verInst = verLuz || verAgua, fuera = useMemo(() => mueblesFuera(p), [p]), l = useMemo(() => limites({ ...p, fondo: null, muebles: p.muebles.filter((m) => !fuera.includes(m)) }), [p, fuera]);
   // Mientras se preparan las miniaturas, la escena se viste un momento con cada estilo sin tocar el proyecto.
   const pv = useMemo(() => { if (!prueba || prueba === estiloDe(p).id) return p; const d = JSON.parse(JSON.stringify(p)) as typeof p; aplicarEstilo(d, prueba); return d; }, [p, prueba]), ev3 = useMemo(() => (pv === p ? e : escenaEnPaso(pv, ULTIMO_PASO)), [pv, e]);
   const [centro, radio] = useMemo((): [Punto, number] => (l ? [{ x: (l.x0 + l.x1) / 2, y: (l.y0 + l.y1) / 2 }, Math.max(3.5, Math.hypot(l.x1 - l.x0, l.y1 - l.y0) * 0.62)] : [{ x: 0, y: 0 }, 6]), [l?.x0, l?.x1, l?.y0, l?.y1]);
@@ -61,10 +61,11 @@ export default function Vista3D() {
     if (!sel) return;
     const f = (ev: KeyboardEvent) => {
       if ((ev.target as HTMLElement).closest('input,select,textarea,dialog') || ev.ctrlKey || ev.metaKey) return; const t = ev.key, d = t === 'ArrowLeft' ? [-0.05, 0] : t === 'ArrowRight' ? [0.05, 0] : t === 'ArrowUp' ? [0, -0.05] : t === 'ArrowDown' ? [0, 0.05] : null;
-      if (d) { ev.preventDefault(); cambiar(sel.id, (m) => { m.x = redondear(m.x + d[0], 3); m.y = redondear(m.y + d[1], 3); }, 'flecha'); } else if (t === 'Delete' || t === 'Backspace') quitar(sel); else if (t.toLowerCase() === 'r') cambiar(sel.id, (m) => { m.rot = (m.rot + 45) % 360; }); else if (t === 'Escape') s.seleccionar(null);
+      if (d) { ev.preventDefault(); cambiar(sel.id, (m) => Object.assign(m, moverMueble(p, { ...m }, { x: redondear(m.x + d[0], 3), y: redondear(m.y + d[1], 3) })), 'flecha'); } else if (t === 'Delete' || t === 'Backspace') quitar(sel); else if (t.toLowerCase() === 'r') cambiar(sel.id, (m) => { m.rot = (m.rot + 45) % 360; }); else if (t === 'Escape') s.seleccionar(null);
     };
     addEventListener('keydown', f); return () => removeEventListener('keydown', f);
   });
+  const meter = () => { let n = 0; const st = useAlmacen.getState(); st.editar((d) => { n = meterDentro(d); }); st.seleccionar(null); if (n) st.avisar(n === 1 ? 'El mueble ya está dentro de la casa.' : `${n} muebles ya están dentro de la casa.`, 'ok', { texto: 'Deshacer', fn: st.deshacer }); };
   if (!p.paredes.length && !p.estancias.length) return <div className="pagina"><h1>Diseño</h1><div className="vacio"><p>Dibuja primero las paredes y las habitaciones: la casa en 3D se construye sola a partir del plano.</p><a className="btn pri" href="#/plano">Ir al plano</a></div></div>;
 
   const ordenar = (o: Orden[], mirar = true) => {
@@ -89,7 +90,7 @@ export default function Vista3D() {
     s.editar((d) => { if (tipo === 'alfombra' || tipo === 'cesped') d.muebles.unshift(m); else d.muebles.push(m); }); setHoja(null); setPaso(ULTIMO_PASO); setVerMuebles(true); s.seleccionar({ col: 'muebles', id: m.id });
   };
   const cambiarModelo = (m0: Mueble, id: string) => { const mo = modeloDe(m0.tipo, id), f = ficha(m0.tipo), viejo = modeloDe(m0.tipo, m0.modelo); cambiar(m0.id, (m) => { if (id) m.modelo = id; else delete m.modelo; for (const x of ['ancho', 'fondo', 'alto'] as const) if (mo?.[x] || viejo?.[x]) m[x] = mo?.[x] ?? f[x]; if (mo?.z) m.z = mo.z; else if (viejo?.z) delete m.z; Object.assign(m, encajarMueble(p, { ...m }, { x: m.x, y: m.y })); }); };
-  const duplicar = (m: Mueble) => { const x = estanciaEn(m, p.estancias), n = x && mejorSitio(p, m.tipo, x, m, { ancho: m.ancho, fondo: m.fondo, alto: m.alto, z: m.z }), q = { ...m, ...(n ?? { x: m.x + 0.3, y: m.y + 0.3 }), id: nuevoId(), color: m.color }; if (!q.color) delete q.color; s.editar((d) => { d.muebles.push(q); }); s.seleccionar({ col: 'muebles', id: q.id }); };
+  const duplicar = (m: Mueble) => { const x = estanciaEn(m, p.estancias), n = x && mejorSitio(p, m.tipo, x, m, { ancho: m.ancho, fondo: m.fondo, alto: m.alto, z: m.z }), q = { ...m, ...(n ?? moverMueble(p, m, { x: m.x + 0.3, y: m.y + 0.3 })), id: nuevoId(), color: m.color }; if (!q.color) delete q.color; s.editar((d) => { d.muebles.push(q); }); s.seleccionar({ col: 'muebles', id: q.id }); };
   const fotografiar = async () => {
     const { gl, escena, camara } = k; if (!gl || !escena || !camara || haciendo.current) return; if (!Revelado.sirve(gl)) { s.avisar('Este dispositivo no puede hacer la foto realista. Haz una captura de pantalla.', 'error'); return; }
     s.seleccionar(null); setHoja(null); setFoto({ avance: 0 }); haciendo.current = true; await new Promise((ok) => setTimeout(ok, 120)); k.ocupado = true;
@@ -185,6 +186,7 @@ export default function Vista3D() {
           <button className="btn" onClick={() => { const v = variante + 1; setVariante(v); ordenar([{ accion: 'amueblar', estancia: sala?.id, variante: v }]); }}><RotateCw size={20} aria-hidden /> Probar otra distribución</button>
           <button className="btn" onClick={() => { setHecho(ordenar([{ accion: 'instalar', que: 'todo' }], false)); setLuz(true); setAgua(true); if (sala) setEst(''); setHoja(null); }}><SlidersHorizontal size={20} aria-hidden /> Proponer electricidad y agua</button>
         </div>
+        {fuera.length > 0 && <button className="btn" onClick={() => { meter(); setHoja(null); }}><SquareArrowDownLeft size={20} aria-hidden /> Meter dentro lo que está fuera ({fuera.length})</button>}
         {avisos.length > 0 && <Nota tipo="aviso"><ul className="lista peq">{avisos.slice(0, 4).map((a) => <li key={a.id}>{a.texto}{a.elemento && <> <button className="btn plano" style={{ minHeight: 32, padding: '2px 8px' }} onClick={() => { const m = p.muebles.find((x) => x.id === a.elemento!.id), x = m && estanciaEn(m, p.estancias); if (x && x.id !== est) setEst(x.id); setHoja(null); s.seleccionar(a.elemento!); }}>Ver</button></>}</li>)}</ul></Nota>}</>];
       case 'estilo': return ['Estilo', <>
         <div className="fila entre envuelve"><h3>Mis diseños</h3>{actual ? <span className="peq tenue">Estás viendo «{actual.nombre}»</span> : <button className="btn" onClick={guardar}><Bookmark size={18} aria-hidden /> Guardar este diseño</button>}</div>
@@ -223,7 +225,7 @@ export default function Vista3D() {
           <Luces k={k} p={p} hora={hora} lamparas={lamparas} centro={centro} radio={radio} techos={techos} paredes={muros} muebles={piezas} e={ev3} sala={sala} clave={`${claveLuz}|${paso}|${hora}|${lamparas}|${verMuebles}`} />
           <Suelos p={pv} e={ev3} techos={techos} conTecho={dentro} tocar={(id, q) => { if (sel) { s.seleccionar(null); return; } if (dentro) { k.destino = q; if (id !== est) { ultima = id; } k.despertar?.(); } else setEst(id); }} />
           <Paredes grupo={muros} p={pv} e={ev3} translucida={verInst} corte={corte} estilo={estiloDe(pv)} />
-          <Muebles grupo={piezas} k={k} p={pv} estilo={estiloDe(pv)} corte={corte} lista={e.muebles && verMuebles ? pv.muebles : pv.muebles.filter((m) => m.tipo === 'bajante' || m.tipo === 'columna')} elegido={sel?.id ?? null} elegir={(id) => { setHoja(null); s.seleccionar({ col: 'muebles', id }); }} mover={(id, a) => cambiar(id, (m) => { m.x = redondear(a.x, 3); m.y = redondear(a.y, 3); m.rot = redondear(a.rot, 1); })} />
+          <Muebles dentro={dentro} grupo={piezas} k={k} p={pv} estilo={estiloDe(pv)} corte={corte} lista={e.muebles && verMuebles ? pv.muebles : pv.muebles.filter((m) => m.tipo === 'bajante' || m.tipo === 'columna')} elegido={sel?.id ?? null} elegir={(id) => { setHoja(null); s.seleccionar({ col: 'muebles', id }); }} mover={(id, a) => cambiar(id, (m) => { m.x = redondear(a.x, 3); m.y = redondear(a.y, 3); m.rot = redondear(a.rot, 1); })} />
           {verAgua && <Tuberias p={p} />}{(verLuz || (e.muebles && !verAgua)) && <Electricidad p={p} canales={verLuz} corte={corte} />}
           {dentro ? <Paseo k={k} p={p} e={e} mirada={mirada} mando={mando} teclado={!sel && !gafas} /> : <Orbita puntos={[...p.paredes.flatMap((w) => [w.a, w.b]), ...p.muebles.filter((m) => ficha(m.tipo).grupo === 'exterior').flatMap(rectangulo)]} k={k} centro={centro} radio={radio} arriba={arriba} />}
           {gafas && dentro && <Gafas k={k} p={p} e={e} modo={gafas.modo} mirada={mirada} sala={est} ir={(id) => { ultima = id; setEstado(id); }} lentes={gafas.lentes} listo={!gafas.cuenta} sinSensor={gafas.sinSensor} />}
@@ -236,6 +238,7 @@ export default function Vista3D() {
         {gafas && gafas.cuenta > 0 && <button className="cuenta" onClick={() => setGafas({ ...gafas, cuenta: 0 })}><strong>{gafas.cuenta}</strong><span>Mete el móvil en las gafas, tumbado y con la pantalla hacia ti. Mira al frente.</span><small>Toca para empezar ya</small></button>}
         {!panel && !foto && !rodando && !sel && verInst && <Leyenda p={p} luz={verLuz} agua={verAgua} />}
         {dentro && !panel && !foto && !rodando && !verInst && !sel && <Minimapa k={k} p={p} est={est} ir={setEst} />}
+        {fuera.length > 0 && !foto && !gafas && <div className="fuera" role="status"><span>{fuera.length === 1 ? `${ficha(fuera[0].tipo).nombre}: está fuera de la casa` : `${fuera.length} muebles están fuera de la casa`}</span><button className="btn pri" onClick={meter}>Meter dentro</button></div>}
         {!panel && !foto && !rodando && <p key={`${dentro}${!!sel}`} className="pista" aria-live="polite">{sel ? 'Arrástralo con el dedo. Se pega solo a la pared.' : dentro ? 'Arrastra para mirar. Toca un mueble o el suelo.' : 'Toca una habitación para entrar.'}</p>}
         {foto && !foto.url && <div className="revelando" role="status"><strong>Haciendo la foto… {Math.round(foto.avance * 100)} %</strong><progress value={foto.avance} max={1} aria-label="Progreso de la foto" /><button className="btn" onClick={() => { haciendo.current = false; }}>Cancelar</button></div>}
         {rodando && <div className="revelando abajo" role="status"><strong>{rodando.t}</strong><progress value={rodando.x} max={1} aria-label="Progreso de la película" /><button className="btn" onClick={() => { haciendo.current = false; }}>Parar</button></div>}
@@ -300,7 +303,7 @@ function Medidas({ m, p, cambiar }: { m: Mueble; p: Proyecto; cambiar: Cambiar }
   return <>{MEDIDAS[m.tipo] && !modeloDe(m.tipo, m.modelo)?.ancho && <><p className="peq tenue">Medidas habituales en tiendas</p><div className="chips envuelve">{MEDIDAS[m.tipo].map(([n, a, b]) => <button key={n} className="chipb" aria-pressed={Math.abs(m.ancho - a) < 0.005 && Math.abs(m.fondo - b) < 0.005} onClick={() => cambiar((d) => { d.ancho = a; d.fondo = b; ajusta(d); })}>{n}</button>)}</div></>}
     <h3>Tamaño</h3><div className="numeros">{(['ancho', 'fondo', 'alto'] as const).map((x) => <Numero key={x} n={x === 'ancho' ? 'Ancho' : x === 'fondo' ? 'Fondo' : 'Alto'} u="cm" v={cm(m[x])} min={1} max={600} paso={5} pon={(v) => cambiar((d) => { d[x] = v / 100; ajusta(d); }, x)} />)}</div>
     <h3>Posición</h3><div className="numeros"><Numero n="Giro" u="grados" v={Math.round(m.rot)} min={-360} max={720} paso={15} pon={(v) => cambiar((d) => { d.rot = ((v % 360) + 360) % 360; }, 'giro')} /><Numero n="Del suelo" u="cm" v={cm(alturaDe(m))} min={0} max={300} paso={5} pon={(v) => cambiar((d) => { d.z = v / 100; }, 'z')} />
-      {sala && <><Numero n="De la izquierda" u="cm" v={cm(x0 - Math.min(...xs))} min={0} max={3000} paso={5} pon={(v) => cambiar((d) => { d.x = redondear(d.x + v / 100 - (x0 - Math.min(...xs)), 3); }, 'px')} /><Numero n="De arriba" u="cm" v={cm(y0 - Math.min(...ys))} min={0} max={3000} paso={5} pon={(v) => cambiar((d) => { d.y = redondear(d.y + v / 100 - (y0 - Math.min(...ys)), 3); }, 'py')} /></>}</div>{sala && <p className="peq tenue">Izquierda y arriba, según el plano de {sala.nombre}.</p>}</>;
+      {sala && <><Numero n="De la izquierda" u="cm" v={cm(x0 - Math.min(...xs))} min={0} max={3000} paso={5} pon={(v) => cambiar((d) => Object.assign(d, moverMueble(p, { ...d }, { x: redondear(d.x + v / 100 - (x0 - Math.min(...xs)), 3), y: d.y })), 'px')} /><Numero n="De arriba" u="cm" v={cm(y0 - Math.min(...ys))} min={0} max={3000} paso={5} pon={(v) => cambiar((d) => Object.assign(d, moverMueble(p, { ...d }, { x: d.x, y: redondear(d.y + v / 100 - (y0 - Math.min(...ys)), 3) })), 'py')} /></>}</div>{sala && <p className="peq tenue">Izquierda y arriba, según el plano de {sala.nombre}.</p>}</>;
 }
 function Numero({ n, u, v, min, max, paso, pon }: { n: string; u: string; v: number; min: number; max: number; paso: number; pon: (v: number) => void }) {
   const [t, setT] = useState<string | null>(null), lim = (x: number) => Math.max(min, Math.min(max, x)), fin = () => { const x = t === null ? NaN : parseFloat(t.replace(',', '.')); setT(null); if (Number.isFinite(x) && x !== v) pon(lim(x)); };

@@ -8,6 +8,7 @@ import { useAlmacen, type Coleccion, type Seleccion } from '../../datos/almacen'
 import { ErrorArchivo, prepararPlano } from '../../datos/archivos';
 import { guardarBlob } from '../../datos/bd';
 import { COLOR_RED, ELECTRICOS, ficha, textoSobre } from '../../dominio/catalogo';
+import { moverMueble } from '../../dominio/diseno';
 import { colorDe, estiloDe } from '../../dominio/estilos';
 import { sugerirCircuito } from '../../dominio/electricidad';
 import { conectados, diametroSugerido } from '../../dominio/fontaneria';
@@ -105,7 +106,7 @@ export default function VistaPlano() {
     }
     const [t, tipo] = [h.slice(0, 2), h.slice(2)], r = { x: redondear(q.x), y: redondear(q.y) }, id = nuevoId();
     if (t === 'e:') editar((d) => { const e = { id, tipo: tipo as TipoElectrico, ...r, altura: tipo === 'luz' ? d.vivienda.alturaTecho - 0.05 : ELECTRICOS[tipo as TipoElectrico].altura, circuito: null }; d.electricos.push({ ...e, circuito: sugerirCircuito(d, e) }); });
-    else if (t === 'm:') { const f = ficha(tipo); editar((d) => { d.muebles.push({ id, tipo, ...r, ancho: f.ancho, fondo: f.fondo, alto: f.alto, rot: 0 }); }); elegir('sel'); seleccionar({ col: 'muebles', id }); }
+    else if (t === 'm:') { const f = ficha(tipo); editar((d) => { const x = { id, tipo, ...r, ancho: f.ancho, fondo: f.fondo, alto: f.alto, rot: 0 }; d.muebles.push({ ...x, ...moverMueble(p, x, r) }); }); elegir('sel'); seleccionar({ col: 'muebles', id }); }
     else if (t === 'k:') { editar((d) => { const x = d.tareas.find((y) => y.id === tipo); if (x) x.pos = r; }); elegir('sel'); seleccionar({ col: 'tareas', id: tipo }); }
   };
 
@@ -318,7 +319,8 @@ function desplazar(d: Proyecto, s: Seleccion, dx: number, dy: number) {
   const m = (q: Punto) => { q.x = redondear(q.x + dx, 3); q.y = redondear(q.y + dy, 3); };
   if (s.col === 'paredes') { const w = d.paredes.find((x) => x.id === s.id); if (w) { m(w.a); m(w.b); } }
   else if (s.col === 'estancias' || s.col === 'tuberias') (d[s.col] as { id: string; puntos: Punto[] }[]).find((x) => x.id === s.id)?.puntos.forEach(m);
-  else if (s.col === 'muebles' || s.col === 'electricos') { const x = (d[s.col] as (Punto & { id: string })[]).find((y) => y.id === s.id); if (x) m(x); }
+  else if (s.col === 'muebles') { const x = d.muebles.find((y) => y.id === s.id); if (x) Object.assign(x, moverMueble(d, { ...x }, { x: redondear(x.x + dx, 3), y: redondear(x.y + dy, 3) })); }
+  else if (s.col === 'electricos') { const x = d.electricos.find((y) => y.id === s.id); if (x) m(x); }
   else if (s.col === 'tareas') { const t = d.tareas.find((x) => x.id === s.id); if (t?.pos) m(t.pos); }
 }
 

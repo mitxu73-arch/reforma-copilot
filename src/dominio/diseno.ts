@@ -4,7 +4,7 @@
  */
 import type { Aviso } from './avisos';
 import { ficha } from './catalogo';
-import { area, centroide, dentro, dist, distPoligono, estanciaEn, interseccion, proyectar, rectangulo, redondear } from './geometria';
+import { area, centroide, dentro, dist, distPoligono, estanciaEn, hayParedEntre, interseccion, limites, proyectar, rectangulo, redondear } from './geometria';
 import { nuevoId, type Estancia, type Mueble, type Proyecto, type Punto } from './tipos';
 
 /** Distancias de comodidad, en metros. No son norma. */
@@ -314,9 +314,59 @@ export function mejorSitio(p: Proyecto, tipo: string, e: Estancia, pegado?: Punt
   const g = mejor as { m: Mueble } | null; return g && { ...g.m, id: nuevoId(), x: redondear(g.m.x, 3), y: redondear(g.m.y, 3) };
 }
 
-/** Al arrastrar: se queda dentro de la habitación y, si va contra la pared, se pega y se gira solo. */
-export function encajarMueble(p: Proyecto, m: Mueble, q: Punto): Pick<Mueble, 'x' | 'y' | 'rot'> {
-  const e = estanciaEn(q, p.estancias) ?? estanciaEn(m, p.estancias); if (!e) return { x: q.x, y: q.y, rot: m.rot };
+const deExterior = (m: Mueble) => ficha(m.tipo).grupo === 'exterior';
+/** Lo que se dibuja del edificio, sin contar los muebles. */
+const caja = (p: Proyecto) => limites({ ...p, fondo: null, muebles: [], electricos: [], tuberias: [] });
+/** Lo de exterior puede ir alrededor de la casa, pero no perderse de vista. */
+const JARDIN = 12;
+function cercaDeCasa(p: Proyecto, q: Punto): Punto { const l = caja(p); return l ? { x: Math.min(l.x1 + JARDIN, Math.max(l.x0 - JARDIN, q.x)), y: Math.min(l.y1 + JARDIN, Math.max(l.y0 - JARDIN, q.y)) } : q; }
+const masCercana = (p: Proyecto, q: Punto) => [...p.estancias].sort((a, b) => distPoligono(q, a.puntos) - distPoligono(q, b.puntos))[0] as Estancia | undefined;
+
+/** Muebles que han quedado fuera de todas las habitaciones. */
+export function mueblesFuera(p: Proyecto): Mueble[] {
+  if (!p.estancias.length) return [];
+  return p.muebles.filter((m) => {
+    if (FIJOS.includes(m.tipo) || estanciaEn(m, p.estancias)) return false;
+    if (deExterior(m)) { const c = cercaDeCasa(p, m); return dist(c, m) > 0.01; }
+    return Math.min(...p.estancias.map((e) => distPoligono(m, e.puntos))) > 0.3;
+  });
+}
+
+/** Devuelve a la casa lo que esté fuera, buscando un hueco libre en la habitación que le va. */
+export function meterDentro(p: Proyecto): number {
+  const fuera = mueblesFuera(p);
+  for (const m of fuera) {
+    if (deExterior(m)) { Object.assign(m, cercaDeCasa(p, m)); continue; }
+    const g = ficha(m.tipo).grupo, va = g === 'dormir' ? 'dormitorio' : g === 'bano' ? 'bano' : g === 'cocina' ? 'cocina' : null, resto = { ...p, muebles: p.muebles.filter((x) => x !== m && estanciaEn(x, p.estancias)) };
+    const salas = p.estancias.filter((e) => e.tipo !== 'terraza' && !esArmario(e)).sort((a, b) => Number(b.tipo === va) - Number(a.tipo === va) || distPoligono(m, a.puntos) - distPoligono(m, b.puntos)), medidas = { ancho: m.ancho, fondo: m.fondo, alto: m.alto };
+    let sitio: Pick<Mueble, 'x' | 'y' | 'rot'> | null = null; for (const e of salas) { sitio = mejorSitio(resto, m.tipo, e, undefined, medidas); if (sitio) break; }
+    const { x, y, rot } = sitio ?? encajarMueble(p, m, m); Object.assign(m, { x: redondear(x, 3), y: redondear(y, 3), rot: redondear(rot, 1) });
+  }
+  return fuera.length;
+}
+
+/** Mover sin imán (plano, flechas o medidas): solo corrige si el mueble acaba fuera de la casa. Entre habitaciones sin dibujar se deja libre. */
+export function moverMueble(p: Proyecto, m: Mueble, q: Punto): Pick<Mueble, 'x' | 'y' | 'rot'> {
+  const l = caja(p); if (!l || FIJOS.includes(m.tipo) || estanciaEn(q, p.estancias)) return { x: q.x, y: q.y, rot: m.rot };
+  const lejos = q.x < l.x0 - 0.3 || q.x > l.x1 + 0.3 || q.y < l.y0 - 0.3 || q.y > l.y1 + 0.3;
+  return lejos || deExterior(m) || estanciaEn(m, p.estancias) ? encajarMueble(p, m, q) : { x: q.x, y: q.y, rot: m.rot };
+}
+
+/** Al arrastrar: se queda dentro de la casa y, si va contra la pared, se pega y se gira solo. */
+export function encajarMueble(p: Proyecto, m: Mueble, q: Punto, op: { /** Visto desde dentro, no atraviesa paredes hacia habitaciones que no se ven. */ sinCruzar?: boolean } = {}): Pick<Mueble, 'x' | 'y' | 'rot'> {
+  const suya = op.sinCruzar ? estanciaEn(m, p.estancias) : undefined; let e: Estancia | undefined = estanciaEn(q, p.estancias); const tras = !!suya && e?.id !== suya.id && hayParedEntre(m, q, p.paredes); if (tras) e = undefined;
+  if (!e && !tras && deExterior(m)) return { ...cercaDeCasa(p, q), rot: m.rot };
+  if (!e) {
+    // El dedo ha salido de la casa: cuenta el punto más cercano de una habitación.
+    const cerca = tras ? suya : masCercana(p, q); if (!cerca) return { ...cercaDeCasa(p, q), rot: m.rot };
+    const r = cerca.puntos.map((a, i) => proyectar(q, a, cerca.puntos[(i + 1) % cerca.puntos.length])).sort((a, b) => a.d - b.d)[0], c = { ...m, ...encajarEn(p, m, r.punto, cerca) };
+    // En una esquina, empujar desde los lados no basta: se acerca al centro hasta que entra. Si no cabe en esa habitación, se queda donde estaba.
+    const pol = interior(cerca, p).puntos, o = centroide(pol); for (let k = 0; k <= 20; k++) { const n = { ...c, x: c.x + ((o.x - c.x) * k) / 20, y: c.y + ((o.y - c.y) * k) / 20 }; if (cabeEn(n, pol)) return { x: n.x, y: n.y, rot: n.rot }; }
+    return estanciaEn(m, p.estancias) ? { x: m.x, y: m.y, rot: m.rot } : { x: o.x, y: o.y, rot: m.rot };
+  }
+  return encajarEn(p, m, q, e);
+}
+function encajarEn(p: Proyecto, m: Mueble, q: Punto, e: Estancia): Pick<Mueble, 'x' | 'y' | 'rot'> {
   const f = ficha(m.tipo), ls = tramos(interior(e, p), p), cerca = ls.map((s) => ({ s, r: proyectar(q, s.a, s.b) })).sort((a, b) => a.r.d - b.r.d)[0];
   if (f.pared && cerca && (cerca.r.d < m.fondo / 2 + 0.3 || f.libre)) {
     const { s, r } = cerca, w = Math.min(m.ancho / 2, s.L / 2), t = Math.min(s.L - w, Math.max(w, r.t * s.L));
@@ -332,6 +382,7 @@ export function encajarMueble(p: Proyecto, m: Mueble, q: Punto): Pick<Mueble, 'x
 export function revisarDiseno(p: Proyecto): Aviso[] {
   const r: Aviso[] = [], solidos = p.muebles.filter((m) => !ficha(m.tipo).libre && !FIJOS.includes(m.tipo)), fuente = COMODIDAD.fuentes[0];
   const nom = (m: Mueble) => ficha(m.tipo).nombre.toLowerCase(), el = (m: Mueble) => ({ col: 'muebles' as const, id: m.id });
+  for (const m of mueblesFuera(p)) r.push({ id: `fuera-${m.id}`, nivel: 'aviso', texto: `${ficha(m.tipo).nombre}: está fuera de las habitaciones.`, consejo: 'En Diseño, pulsa «Meter dentro».', elemento: el(m) });
   solidos.forEach((a, i) => solidos.slice(i + 1).forEach((b) => {
     const mesaSilla = [a.tipo, b.tipo].some((t) => t === 'silla' || t === 'taburete') && [a.tipo, b.tipo].some((t) => ['mesa', 'mesa-redonda', 'escritorio'].includes(t));
     if (!mesaSilla && sePisan(cajaDe(a), cajaDe(b), 0.03)) r.push({ id: `pisa-${a.id}-${b.id}`, nivel: 'aviso', texto: `Se pisan: ${nom(a)} y ${nom(b)}.`, consejo: 'Separa uno de los dos.', elemento: el(a) });

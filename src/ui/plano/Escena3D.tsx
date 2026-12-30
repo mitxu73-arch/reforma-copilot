@@ -173,7 +173,7 @@ const Pieza = memo(function Pieza({ m, estilo }: { m: Mueble; estilo: Estilo }) 
 });
 
 /** Un toque elige el mueble; arrastrarlo lo mueve y se pega solo a la pared. */
-export function Muebles({ grupo, k, p, lista, estilo, elegido, elegir, mover, corte }: Comp & { grupo: React.RefObject<THREE.Group | null>; p: Proyecto; lista: Mueble[]; estilo: Estilo; elegido: string | null; elegir: (id: string) => void; mover: (id: string, a: Pick<Mueble, 'x' | 'y' | 'rot'>) => void; corte: number }) {
+export function Muebles({ grupo, k, p, lista, estilo, elegido, elegir, mover, corte, dentro }: Comp & { /** Se mira desde dentro de una habitación. */ dentro: boolean; grupo: React.RefObject<THREE.Group | null>; p: Proyecto; lista: Mueble[]; estilo: Estilo; elegido: string | null; elegir: (id: string) => void; mover: (id: string, a: Pick<Mueble, 'x' | 'y' | 'rot'>) => void; corte: number }) {
   const { camera, gl, invalidate } = useThree(), [vivo, setVivo] = useState<{ id: string; x: number; y: number; rot: number } | null>(null), soltar = useRef<() => void>(undefined);
   useEffect(() => () => soltar.current?.(), []);
   const coger = (m: Mueble) => (ev: ThreeEvent<PointerEvent>) => {
@@ -181,7 +181,7 @@ export function Muebles({ grupo, k, p, lista, estilo, elegido, elegir, mover, co
     const id = ev.pointerId, plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), -Math.min(ev.point.y, 1.2)), rayo = new THREE.Raycaster(), hit = new THREE.Vector3(), r = gl.domElement.getBoundingClientRect(), inicio = { x: ev.clientX, y: ev.clientY }; let sep: Punto | null = null, fin: Pick<Mueble, 'x' | 'y' | 'rot'> | null = null, actual = m;
     const donde = (x: number, y: number) => { rayo.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), camera); const h = rayo.ray.intersectPlane(plano, hit); return h && h.distanceTo(camera.position) < 60 ? { x: h.x, y: h.z } : null; };
     const o = donde(inicio.x, inicio.y); if (o) sep = { x: m.x - o.x, y: m.y - o.y };
-    const mv = (e: PointerEvent) => { if (e.pointerId !== id || !sep || (!fin && Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) < 5)) return; const q = donde(e.clientX, e.clientY); if (!q) return; fin = encajarMueble(p, actual, { x: q.x + sep.x, y: q.y + sep.y }); actual = { ...actual, ...fin }; setVivo({ id: m.id, ...fin }); };
+    const mv = (e: PointerEvent) => { if (e.pointerId !== id || !sep || (!fin && Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) < 5)) return; const q = donde(e.clientX, e.clientY); if (!q) return; fin = encajarMueble(p, actual, { x: q.x + sep.x, y: q.y + sep.y }, { sinCruzar: dentro }); actual = { ...actual, ...fin }; setVivo({ id: m.id, ...fin }); };
     const acabar = (e?: PointerEvent) => { if (e && e.pointerId !== id) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', acabar); removeEventListener('pointercancel', acabar); soltar.current = undefined; k.agarrado = false; if (fin && e?.type !== 'pointercancel') mover(m.id, fin); setVivo(null); invalidate(); };
     addEventListener('pointermove', mv); addEventListener('pointerup', acabar); addEventListener('pointercancel', acabar); soltar.current = () => acabar();
   };

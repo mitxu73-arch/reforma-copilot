@@ -1,12 +1,37 @@
 import { describe, expect, test } from 'vitest';
-import { amueblar, cabeEn, encajarMueble, mejorSitio, revisarDiseno } from './diseno';
+import { amueblar, cabeEn, encajarMueble, interior, mejorSitio, meterDentro, moverMueble, mueblesFuera, revisarDiseno } from './diseno';
 import { ficha } from './catalogo';
-import { estanciaEn, proyectar, rectangulo } from './geometria';
+import { dentro, distPoligono, estanciaEn, proyectar, rectangulo } from './geometria';
 import { DATOS_NUEVO, proyectoEjemplo } from './plantillas';
 import { piso } from './piso.prueba';
 import { esquemaProyecto, type Proyecto } from './tipos';
 
 const de = (p: Proyecto, nombre: string) => p.muebles.filter((m) => estanciaEn(m, p.estancias)?.nombre === nombre).map((m) => m.tipo);
+
+describe('nada se sale de la casa', () => {
+  for (const [n, crea] of [['irregular', piso], ['de ejemplo', () => proyectoEjemplo(DATOS_NUEVO)]] as const) test(`arrastrar lejos en cualquier dirección (piso ${n})`, () => {
+    const p = crea(); if (!p.muebles.some((m) => m.tipo === 'sofa')) amueblar(p);
+    for (const m of p.muebles.filter((x) => ['cama-doble', 'comoda', 'mesa-centro', 'sofa', 'planta', 'silla', 'frigorifico'].includes(x.tipo))) for (let g = 0; g < 360; g += 15) for (const r of [6, 60]) {
+      const q = { x: m.x + r * Math.cos((g * Math.PI) / 180), y: m.y + r * Math.sin((g * Math.PI) / 180) }; if (estanciaEn(q, p.estancias)) continue;
+      const f = { ...m, ...encajarMueble(p, m, q) }, e = estanciaEn(f, p.estancias); expect(e, `${m.tipo} ${g} ${r}`).toBeTruthy(); expect(Math.max(...rectangulo(f).map((v) => (dentro(v, e!.puntos) ? 0 : distPoligono(v, e!.puntos)))), `${m.tipo} ${g} ${r} ${e!.nombre}`).toBeLessThan(0.35);
+      expect(estanciaEn(moverMueble(p, m, q), p.estancias)).toBeTruthy();
+    }
+  });
+  test('avisa de lo que ya estaba fuera y lo devuelve sin pisar nada', () => {
+    const p = piso(); amueblar(p); const c = p.muebles.find((m) => m.tipo === 'cama-doble')!, t = p.muebles.find((m) => m.tipo === 'mesa-centro')!; c.x = 15; c.y = -51; t.x = -4; t.y = -3;
+    expect(mueblesFuera(p).map((m) => m.tipo).sort()).toEqual(['cama-doble', 'mesa-centro']); expect(revisarDiseno(p).filter((a) => a.id.startsWith('fuera-'))).toHaveLength(2);
+    expect(meterDentro(p)).toBe(2); expect(mueblesFuera(p)).toEqual([]); expect(estanciaEn(c, p.estancias)!.tipo).toBe('dormitorio'); expect(cabeEn(c, interior(estanciaEn(c, p.estancias)!, p).puntos)).toBe(true); expect(meterDentro(p)).toBe(0);
+  });
+  test('visto desde dentro, un mueble no salta a otra habitación a través de la pared', () => {
+    const p = proyectoEjemplo(DATOS_NUEVO), m = p.muebles.find((x) => x.tipo === 'sofa')!; expect(estanciaEn({ ...encajarMueble(p, m, { x: 7, y: 2 }) }, p.estancias)!.nombre).toBe('Dormitorio principal');
+    for (const q of [{ x: 7, y: 2 }, { x: 40, y: 2 }, { x: 8, y: 6 }]) expect(estanciaEn(encajarMueble(p, m, q, { sinCruzar: true }), p.estancias)!.nombre).toBe('Salón');
+    expect(estanciaEn(encajarMueble(p, m, { x: 2, y: 5.8 }, { sinCruzar: true }), p.estancias)!.nombre).toBe('Cocina abierta');
+  });
+  test('lo de jardín puede ir fuera, pero cerca', () => {
+    const p = proyectoEjemplo(DATOS_NUEVO), f = ficha('arbol'), a = { id: 'a', tipo: 'arbol', x: 12, y: 3, ancho: f.ancho, fondo: f.fondo, alto: f.alto, rot: 0 }; p.muebles.push(a);
+    expect(mueblesFuera(p)).toEqual([]); expect(encajarMueble(p, a, { x: 14, y: 3 })).toEqual({ x: 14, y: 3, rot: 0 }); expect(encajarMueble(p, a, { x: 90, y: 3 }).x).toBeLessThan(22);
+  });
+});
 
 describe('diseño automático', () => {
   test('amuebla un piso irregular con lo esencial, sin tapar puertas ni pisarse', () => {
