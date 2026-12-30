@@ -1,0 +1,3629 @@
+{
+ "formato": "reforma-copilot",
+ "version": 1,
+ "exportado": "2026-12-23T23:21:16.691Z",
+ "proyecto": {
+  "version": 1,
+  "id": "f36f5f01-9efd-4175-a4d7-6e2a969448f3",
+  "nombre": "Piso de ejemplo",
+  "creado": "2026-12-23T23:21:16.665Z",
+  "revision": 0,
+  "ejemplo": true,
+  "vivienda": {
+   "anio": null,
+   "alturaTecho": 2.5,
+   "notas": ""
+  },
+  "alcance": [
+   "demolicion",
+   "bano",
+   "cocina",
+   "electricidad",
+   "fontaneria",
+   "suelos",
+   "pintura",
+   "carpinteria"
+  ],
+  "fondo": null,
+  "paredes": [
+   {
+    "id": "682ee34c-a994-4512-bba1-78ca36e015f7",
+    "a": {
+     "x": 0,
+     "y": 0
+    },
+    "b": {
+     "x": 9.4,
+     "y": 0
+    },
+    "grosor": 0.25,
+    "altura": 2.5,
+    "tipo": "carga",
+    "estado": "existente"
+   },
+   {
+    "id": "b3c28fa0-01ee-4eb9-af32-92faf6f953d2",
+    "a": {
+     "x": 9.4,
+     "y": 0
+    },
+    "b": {
+     "x": 9.4,
+     "y": 7.1
+    },
+    "grosor": 0.25,
+    "altura": 2.5,
+    "tipo": "carga",
+    "estado": "existente"
+   },
+   {
+    "id": "5097949c-e0e4-42ba-a691-021dbb1b93d4",
+    "a": {
+     "x": 9.4,
+     "y": 7.1
+    },
+    "b": {
+     "x": 0,
+     "y": 7.1
+    },
+    "grosor": 0.25,
+    "altura": 2.5,
+    "tipo": "carga",
+    "estado": "existente"
+   },
+   {
+    "id": "0811de31-d55b-40de-9799-b8808c1a6737",
+    "a": {
+     "x": 0,
+     "y": 7.1
+    },
+    "b": {
+     "x": 0,
+     "y": 0
+    },
+    "grosor": 0.25,
+    "altura": 2.5,
+    "tipo": "carga",
+    "estado": "existente"
+   },
+   {
+    "id": "e8af9aa5-e3a1-4fb0-b73c-ef34fa027ec8",
+    "a": {
+     "x": 4.8,
+     "y": 0
+    },
+    "b": {
+     "x": 4.8,
+     "y": 7.1
+    },
+    "grosor": 0.1,
+    "altura": 2.5,
+    "tipo": "tabique",
+    "estado": "existente"
+   },
+   {
+    "id": "2679846d-8cd4-404e-9b8e-e7f1a68b1fba",
+    "a": {
+     "x": 4.8,
+     "y": 3.2
+    },
+    "b": {
+     "x": 9.4,
+     "y": 3.2
+    },
+    "grosor": 0.1,
+    "altura": 2.5,
+    "tipo": "tabique",
+    "estado": "existente"
+   },
+   {
+    "id": "4eaa9c16-87b1-4a0e-824c-a0a8b4d9ab77",
+    "a": {
+     "x": 4.8,
+     "y": 4.3
+    },
+    "b": {
+     "x": 9.4,
+     "y": 4.3
+    },
+    "grosor": 0.1,
+    "altura": 2.5,
+    "tipo": "tabique",
+    "estado": "existente"
+   },
+   {
+    "id": "bac84c04-d665-4d4e-bcfe-09f22d27f1a7",
+    "a": {
+     "x": 6.8,
+     "y": 4.3
+    },
+    "b": {
+     "x": 6.8,
+     "y": 7.1
+    },
+    "grosor": 0.1,
+    "altura": 2.5,
+    "tipo": "tabique",
+    "estado": "existente"
+   },
+   {
+    "id": "34bd959e-8af0-498b-9e2c-cfeb07cc041c",
+    "a": {
+     "x": 0,
+     "y": 4.3
+    },
+    "b": {
+     "x": 4.8,
+     "y": 4.3
+    },
+    "grosor": 0.1,
+    "altura": 2.5,
+    "tipo": "tabique",
+    "estado": "demoler"
+   }
+  ],
+  "huecos": [
+   {
+    "id": "08ca4ab6-6f76-4f87-975f-cb62bce0b426",
+    "paredId": "682ee34c-a994-4512-bba1-78ca36e015f7",
+    "tipo": "ventana",
+    "pos": 0.24,
+    "ancho": 1.8,
+    "alto": 1.2,
+    "antepecho": 1
+   },
+   {
+    "id": "c29672e6-1f60-4d9f-a1b8-ee126753fb17",
+    "paredId": "682ee34c-a994-4512-bba1-78ca36e015f7",
+    "tipo": "ventana",
+    "pos": 0.76,
+    "ancho": 1.4,
+    "alto": 1.2,
+    "antepecho": 1
+   },
+   {
+    "id": "a6224aec-594f-4295-9869-bc02f1942272",
+    "paredId": "0811de31-d55b-40de-9799-b8808c1a6737",
+    "tipo": "ventana",
+    "pos": 0.2,
+    "ancho": 1.2,
+    "alto": 1.2,
+    "antepecho": 1
+   },
+   {
+    "id": "a53015a6-9f97-407c-9129-71debf1bff6a",
+    "paredId": "5097949c-e0e4-42ba-a691-021dbb1b93d4",
+    "tipo": "ventana",
+    "pos": 0.14,
+    "ancho": 1.2,
+    "alto": 1.2,
+    "antepecho": 1
+   },
+   {
+    "id": "0870f7d5-5eb6-4c01-8127-006788450ee8",
+    "paredId": "5097949c-e0e4-42ba-a691-021dbb1b93d4",
+    "tipo": "ventana",
+    "pos": 0.38,
+    "ancho": 0.6,
+    "alto": 1.2,
+    "antepecho": 1
+   },
+   {
+    "id": "8d472a03-91d7-4a38-b7bc-ae8436f8f344",
+    "paredId": "b3c28fa0-01ee-4eb9-af32-92faf6f953d2",
+    "tipo": "puerta",
+    "pos": 0.53,
+    "ancho": 0.9,
+    "alto": 2.05,
+    "antepecho": 0
+   },
+   {
+    "id": "30873deb-32a4-4a13-9f4e-f4ef4d23c3ca",
+    "paredId": "e8af9aa5-e3a1-4fb0-b73c-ef34fa027ec8",
+    "tipo": "puerta",
+    "pos": 0.53,
+    "ancho": 0.8,
+    "alto": 2.05,
+    "antepecho": 0
+   },
+   {
+    "id": "3a6c30f3-1de6-413c-a979-a453e1fc2b91",
+    "paredId": "2679846d-8cd4-404e-9b8e-e7f1a68b1fba",
+    "tipo": "puerta",
+    "pos": 0.35,
+    "ancho": 0.75,
+    "alto": 2.05,
+    "antepecho": 0
+   },
+   {
+    "id": "2d329e9b-7f38-4276-bd09-d6e3076f13b8",
+    "paredId": "4eaa9c16-87b1-4a0e-824c-a0a8b4d9ab77",
+    "tipo": "puerta",
+    "pos": 0.22,
+    "ancho": 0.7,
+    "alto": 2.05,
+    "antepecho": 0
+   },
+   {
+    "id": "10768d7e-c928-4251-b788-2f9edebb61d7",
+    "paredId": "4eaa9c16-87b1-4a0e-824c-a0a8b4d9ab77",
+    "tipo": "puerta",
+    "pos": 0.7,
+    "ancho": 0.75,
+    "alto": 2.05,
+    "antepecho": 0
+   },
+   {
+    "id": "8381037a-8d0d-4e34-ba85-207c375f4100",
+    "paredId": "34bd959e-8af0-498b-9e2c-cfeb07cc041c",
+    "tipo": "puerta",
+    "pos": 0.75,
+    "ancho": 0.75,
+    "alto": 2.05,
+    "antepecho": 0
+   }
+  ],
+  "estancias": [
+   {
+    "id": "8d12a386-1fb4-4e54-8692-58bf02756f4e",
+    "nombre": "Salón",
+    "tipo": "salon",
+    "puntos": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 4.8,
+      "y": 0
+     },
+     {
+      "x": 4.8,
+      "y": 4.3
+     },
+     {
+      "x": 0,
+      "y": 4.3
+     }
+    ],
+    "suelo": "madera",
+    "colorPared": "#f1eee6",
+    "sueloAntes": "gres-gris",
+    "colorParedAntes": "#d9cfb8"
+   },
+   {
+    "id": "7214bf8a-444a-4149-8b95-b51641f03fc1",
+    "nombre": "Cocina abierta",
+    "tipo": "cocina",
+    "puntos": [
+     {
+      "x": 0,
+      "y": 4.3
+     },
+     {
+      "x": 4.8,
+      "y": 4.3
+     },
+     {
+      "x": 4.8,
+      "y": 7.1
+     },
+     {
+      "x": 0,
+      "y": 7.1
+     }
+    ],
+    "suelo": "madera",
+    "colorPared": "#e4ebe6",
+    "sueloAntes": "gres-gris",
+    "colorParedAntes": "#d9cfb8"
+   },
+   {
+    "id": "ba68accd-da91-4d84-b75a-b4a99cf4f508",
+    "nombre": "Dormitorio principal",
+    "tipo": "dormitorio",
+    "puntos": [
+     {
+      "x": 4.8,
+      "y": 0
+     },
+     {
+      "x": 9.4,
+      "y": 0
+     },
+     {
+      "x": 9.4,
+      "y": 3.2
+     },
+     {
+      "x": 4.8,
+      "y": 3.2
+     }
+    ],
+    "suelo": "madera",
+    "colorPared": "#e3e8ee",
+    "sueloAntes": "gres-gris",
+    "colorParedAntes": "#d9cfb8"
+   },
+   {
+    "id": "333529f0-53db-4346-92d7-d00bc002f51b",
+    "nombre": "Pasillo",
+    "tipo": "pasillo",
+    "puntos": [
+     {
+      "x": 4.8,
+      "y": 3.2
+     },
+     {
+      "x": 9.4,
+      "y": 3.2
+     },
+     {
+      "x": 9.4,
+      "y": 4.3
+     },
+     {
+      "x": 4.8,
+      "y": 4.3
+     }
+    ],
+    "suelo": "madera",
+    "colorPared": "#f1eee6",
+    "sueloAntes": "gres-gris",
+    "colorParedAntes": "#d9cfb8"
+   },
+   {
+    "id": "c021ef70-10ca-42b0-911f-1d819cded134",
+    "nombre": "Baño",
+    "tipo": "bano",
+    "puntos": [
+     {
+      "x": 4.8,
+      "y": 4.3
+     },
+     {
+      "x": 6.8,
+      "y": 4.3
+     },
+     {
+      "x": 6.8,
+      "y": 7.1
+     },
+     {
+      "x": 4.8,
+      "y": 7.1
+     }
+    ],
+    "suelo": "gres-claro",
+    "colorPared": "#dfe9e8",
+    "sueloAntes": "gres-gris",
+    "colorParedAntes": "#d9cfb8"
+   },
+   {
+    "id": "2ef11ce6-18fd-4ea8-8659-008282e65d29",
+    "nombre": "Dormitorio 2",
+    "tipo": "dormitorio",
+    "puntos": [
+     {
+      "x": 6.8,
+      "y": 4.3
+     },
+     {
+      "x": 9.4,
+      "y": 4.3
+     },
+     {
+      "x": 9.4,
+      "y": 7.1
+     },
+     {
+      "x": 6.8,
+      "y": 7.1
+     }
+    ],
+    "suelo": "madera",
+    "colorPared": "#efe7dc",
+    "sueloAntes": "gres-gris",
+    "colorParedAntes": "#d9cfb8"
+   }
+  ],
+  "electricos": [
+   {
+    "id": "e2b21a96-4358-4686-ad23-3046e8f86f25",
+    "tipo": "cuadro",
+    "x": 9.2,
+    "y": 3.45,
+    "altura": 1.6,
+    "circuito": null
+   },
+   {
+    "id": "d5104878-5419-4f28-a661-77246a7dec78",
+    "tipo": "luz",
+    "x": 1.4,
+    "y": 2.1,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "ea976619-d1cb-4ad8-bf1d-43cbc0cb22c9",
+    "tipo": "luz",
+    "x": 3.4,
+    "y": 2.1,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "1264c123-0e63-46a5-ad45-c17cbcb8ac54",
+    "tipo": "luz",
+    "x": 1.4,
+    "y": 5.7,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "652e05af-361e-453b-a3b1-75f96119280a",
+    "tipo": "luz",
+    "x": 3.4,
+    "y": 5.7,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "f8690f6e-5e58-406a-a35a-b46852f7b033",
+    "tipo": "luz",
+    "x": 6,
+    "y": 1.6,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "ae52df92-a17b-4325-a948-f4a3eb9b72d3",
+    "tipo": "luz",
+    "x": 8.2,
+    "y": 1.6,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "d1384e06-1516-420b-a0f7-3433d463f0ce",
+    "tipo": "luz",
+    "x": 7.1,
+    "y": 3.75,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "d0474060-b2f7-4d45-aa14-75b1a17ccef9",
+    "tipo": "luz",
+    "x": 5.8,
+    "y": 5.2,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "abd54a6b-5e82-43f7-a3fd-4be6fddd2489",
+    "tipo": "luz",
+    "x": 8.1,
+    "y": 5.7,
+    "altura": 2.45,
+    "circuito": "C1"
+   },
+   {
+    "id": "90412283-f945-4241-874f-2f15b96a1cac",
+    "tipo": "interruptor",
+    "x": 4.65,
+    "y": 4.15,
+    "altura": 1.1,
+    "circuito": "C1"
+   },
+   {
+    "id": "66c231de-42cf-4f20-8b38-c636e4200ac5",
+    "tipo": "interruptor",
+    "x": 6,
+    "y": 3.05,
+    "altura": 1.1,
+    "circuito": "C1"
+   },
+   {
+    "id": "cdbb826e-4113-4238-9467-0e44b96b2ff9",
+    "tipo": "interruptor",
+    "x": 6.2,
+    "y": 4.45,
+    "altura": 1.1,
+    "circuito": "C1"
+   },
+   {
+    "id": "8349e864-ca12-48b9-852a-7d718165a3f0",
+    "tipo": "interruptor",
+    "x": 7.6,
+    "y": 4.45,
+    "altura": 1.1,
+    "circuito": "C1"
+   },
+   {
+    "id": "93117aa9-6265-4893-b490-675538386589",
+    "tipo": "interruptor",
+    "x": 9.2,
+    "y": 4.15,
+    "altura": 1.1,
+    "circuito": "C1"
+   },
+   {
+    "id": "292a2b08-af63-48f5-949d-f44b4e2b7feb",
+    "tipo": "enchufe",
+    "x": 0.2,
+    "y": 0.7,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "11fdf937-ba53-436e-b42c-a91a5fd48f0d",
+    "tipo": "enchufe",
+    "x": 1.6,
+    "y": 0.2,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "81783c46-9549-4714-bfdc-c044b3f423b1",
+    "tipo": "enchufe",
+    "x": 2.9,
+    "y": 0.2,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "08b73ec8-7ffa-480d-a0d5-e3ba050a51ee",
+    "tipo": "enchufe",
+    "x": 4.65,
+    "y": 1.2,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "2621950f-af16-445a-a037-c79a1cade2b7",
+    "tipo": "enchufe",
+    "x": 6.5,
+    "y": 0.2,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "5cae6e84-bb37-4fdc-941b-7e112ad8da36",
+    "tipo": "enchufe",
+    "x": 8.7,
+    "y": 0.2,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "fa91bab9-0c34-496c-bcd8-b02dde2760b2",
+    "tipo": "enchufe",
+    "x": 4.95,
+    "y": 2.6,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "5cdcda20-7e1e-4bb4-a050-ca01b86469ab",
+    "tipo": "enchufe",
+    "x": 6.95,
+    "y": 5.2,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "eb0bf968-0866-4107-8abe-54e2b0142dc3",
+    "tipo": "enchufe",
+    "x": 9.2,
+    "y": 4.9,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "7105dbb5-751e-4af1-887a-fbc33bd4cb8a",
+    "tipo": "enchufe",
+    "x": 7.3,
+    "y": 6.9,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "0aa3875b-323a-4ca5-a248-4cb61dedc3cc",
+    "tipo": "enchufe",
+    "x": 7.5,
+    "y": 3.3,
+    "altura": 0.3,
+    "circuito": "C2"
+   },
+   {
+    "id": "6d2e75c5-48a7-4472-a845-5b6a36f311bd",
+    "tipo": "enchufe",
+    "x": 0.2,
+    "y": 5.75,
+    "altura": 0.6,
+    "circuito": "C2"
+   },
+   {
+    "id": "d6a9a126-f933-49f5-b3e1-3ec27869e782",
+    "tipo": "enchufe",
+    "x": 2.2,
+    "y": 6.9,
+    "altura": 2.1,
+    "circuito": "C2"
+   },
+   {
+    "id": "22045c34-5584-4136-ab6a-9147557ea523",
+    "tipo": "toma25",
+    "x": 2.2,
+    "y": 6.9,
+    "altura": 0.5,
+    "circuito": "C3"
+   },
+   {
+    "id": "168db5cd-eb84-4a48-93f3-c4bf8eacfaa9",
+    "tipo": "enchufe",
+    "x": 3.5,
+    "y": 6.9,
+    "altura": 0.5,
+    "circuito": "C4"
+   },
+   {
+    "id": "e1cad16d-f260-47bc-9ba1-0ce1b171111e",
+    "tipo": "enchufe",
+    "x": 2.9,
+    "y": 6.9,
+    "altura": 0.5,
+    "circuito": "C4"
+   },
+   {
+    "id": "65a90eef-6574-4792-a50f-da83849bc13a",
+    "tipo": "enchufe",
+    "x": 0.6,
+    "y": 4.65,
+    "altura": 1.8,
+    "circuito": "C4"
+   },
+   {
+    "id": "7627d232-eb0f-440e-b86a-cfc2c877f3a0",
+    "tipo": "enchufe",
+    "x": 0.9,
+    "y": 6.9,
+    "altura": 1.2,
+    "circuito": "C5"
+   },
+   {
+    "id": "4e7f9c55-2d28-4593-a59b-19948ea8f9f8",
+    "tipo": "enchufe",
+    "x": 1.6,
+    "y": 6.9,
+    "altura": 1.2,
+    "circuito": "C5"
+   },
+   {
+    "id": "b03a91fa-a9b0-4ed0-958c-b621250cffb3",
+    "tipo": "enchufe",
+    "x": 3.2,
+    "y": 6.9,
+    "altura": 1.2,
+    "circuito": "C5"
+   },
+   {
+    "id": "6cdbbc89-8b75-4a35-bb1e-3d736102b52a",
+    "tipo": "enchufe",
+    "x": 6.65,
+    "y": 4.75,
+    "altura": 1.2,
+    "circuito": "C5"
+   }
+  ],
+  "circuitos": [
+   {
+    "codigo": "C1",
+    "seccion": 1.5,
+    "automatico": 10,
+    "longitud": null
+   },
+   {
+    "codigo": "C2",
+    "seccion": 2.5,
+    "automatico": 16,
+    "longitud": null
+   },
+   {
+    "codigo": "C3",
+    "seccion": 6,
+    "automatico": 25,
+    "longitud": null
+   },
+   {
+    "codigo": "C4",
+    "seccion": 4,
+    "automatico": 20,
+    "longitud": null
+   },
+   {
+    "codigo": "C5",
+    "seccion": 2.5,
+    "automatico": 16,
+    "longitud": null
+   }
+  ],
+  "tuberias": [
+   {
+    "id": "5876b58b-a4bd-4dfb-8227-a211111f8f40",
+    "red": "fria",
+    "puntos": [
+     {
+      "x": 0.25,
+      "y": 5
+     },
+     {
+      "x": 0.12,
+      "y": 5
+     },
+     {
+      "x": 0.12,
+      "y": 6.98
+     },
+     {
+      "x": 2.9,
+      "y": 6.98
+     },
+     {
+      "x": 3.5,
+      "y": 6.98
+     },
+     {
+      "x": 4.2,
+      "y": 6.98
+     }
+    ],
+    "material": "PEX",
+    "diametro": 20,
+    "altura": 0.05,
+    "pendiente": 2.5
+   },
+   {
+    "id": "e44c3fea-ba16-4b1a-805a-130f1a176b39",
+    "red": "caliente",
+    "puntos": [
+     {
+      "x": 0.35,
+      "y": 4.9
+     },
+     {
+      "x": 0.2,
+      "y": 4.9
+     },
+     {
+      "x": 0.2,
+      "y": 6.92
+     },
+     {
+      "x": 4.2,
+      "y": 6.92
+     }
+    ],
+    "material": "PEX",
+    "diametro": 16,
+    "altura": 0.15,
+    "pendiente": 2.5
+   },
+   {
+    "id": "4f945348-95cb-4ff7-85c7-6f3b21086ec1",
+    "red": "fria",
+    "puntos": [
+     {
+      "x": 0.25,
+      "y": 5
+     },
+     {
+      "x": 5.2,
+      "y": 5
+     },
+     {
+      "x": 5.6,
+      "y": 5
+     },
+     {
+      "x": 6.45,
+      "y": 5
+     }
+    ],
+    "material": "PEX",
+    "diametro": 20,
+    "altura": 2.35,
+    "pendiente": 2.5
+   },
+   {
+    "id": "1f5520d1-2443-445f-852b-e1e2916bdce2",
+    "red": "fria",
+    "puntos": [
+     {
+      "x": 5.6,
+      "y": 5
+     },
+     {
+      "x": 5.6,
+      "y": 5.8
+     }
+    ],
+    "material": "PEX",
+    "diametro": 16,
+    "altura": 2.35,
+    "pendiente": 2.5
+   },
+   {
+    "id": "483cbd4d-63bd-4cd8-80c1-bd554c81bcc2",
+    "red": "caliente",
+    "puntos": [
+     {
+      "x": 0.35,
+      "y": 4.9
+     },
+     {
+      "x": 0.35,
+      "y": 5.1
+     },
+     {
+      "x": 5.7,
+      "y": 5.1
+     },
+     {
+      "x": 6.45,
+      "y": 5.1
+     }
+    ],
+    "material": "PEX",
+    "diametro": 20,
+    "altura": 2.25,
+    "pendiente": 2.5
+   },
+   {
+    "id": "4d144181-5523-4706-b2f5-72678fbedc05",
+    "red": "caliente",
+    "puntos": [
+     {
+      "x": 5.7,
+      "y": 5.1
+     },
+     {
+      "x": 5.7,
+      "y": 5.8
+     }
+    ],
+    "material": "PEX",
+    "diametro": 16,
+    "altura": 2.25,
+    "pendiente": 2.5
+   },
+   {
+    "id": "7bf6748b-9ffb-4883-84db-00e2dbdf14db",
+    "red": "desague",
+    "puntos": [
+     {
+      "x": 5.1,
+      "y": 5.35
+     },
+     {
+      "x": 4.95,
+      "y": 5.6
+     }
+    ],
+    "material": "PVC",
+    "diametro": 110,
+    "altura": -0.08,
+    "pendiente": 2
+   },
+   {
+    "id": "990b29d4-84f3-481a-b446-8fd5e5ec6d7d",
+    "red": "desague",
+    "puntos": [
+     {
+      "x": 5.35,
+      "y": 6
+     },
+     {
+      "x": 4.95,
+      "y": 5.6
+     }
+    ],
+    "material": "PVC",
+    "diametro": 50,
+    "altura": -0.05,
+    "pendiente": 3
+   },
+   {
+    "id": "ea163c3a-6816-4075-9293-509d3fadd71d",
+    "red": "desague",
+    "puntos": [
+     {
+      "x": 6.4,
+      "y": 5.35
+     },
+     {
+      "x": 5.9,
+      "y": 5.6
+     },
+     {
+      "x": 4.95,
+      "y": 5.6
+     }
+    ],
+    "material": "PVC",
+    "diametro": 40,
+    "altura": -0.05,
+    "pendiente": 3
+   },
+   {
+    "id": "baed9128-b138-46c9-8034-6c0026f962c7",
+    "red": "desague",
+    "puntos": [
+     {
+      "x": 2.9,
+      "y": 6.8
+     },
+     {
+      "x": 3.5,
+      "y": 6.8
+     },
+     {
+      "x": 4.2,
+      "y": 6.8
+     },
+     {
+      "x": 4.7,
+      "y": 6.8
+     },
+     {
+      "x": 4.95,
+      "y": 5.6
+     }
+    ],
+    "material": "PVC",
+    "diametro": 50,
+    "altura": 0.08,
+    "pendiente": 3
+   }
+  ],
+  "muebles": [
+   {
+    "id": "a8bad673-a069-470b-a0ed-169e3f038cd0",
+    "tipo": "sofa",
+    "x": 2.2,
+    "y": 3.3,
+    "ancho": 2.1,
+    "fondo": 0.9,
+    "alto": 0.75,
+    "rot": 0
+   },
+   {
+    "id": "b9b537c3-bfbd-425e-98af-1bc4176b726f",
+    "tipo": "tv",
+    "x": 2.2,
+    "y": 0.4,
+    "ancho": 1.6,
+    "fondo": 0.4,
+    "alto": 0.5,
+    "rot": 180
+   },
+   {
+    "id": "d59f1b75-3bd2-47f1-bb69-1771fd867021",
+    "tipo": "mesa",
+    "x": 3.6,
+    "y": 4.7,
+    "ancho": 1.4,
+    "fondo": 0.8,
+    "alto": 0.75,
+    "rot": 90
+   },
+   {
+    "id": "afc6dddd-23fe-4b01-8df8-37e48779a328",
+    "tipo": "silla",
+    "x": 2.85,
+    "y": 4.5,
+    "ancho": 0.45,
+    "fondo": 0.45,
+    "alto": 0.85,
+    "rot": 90
+   },
+   {
+    "id": "b91dba75-65ec-44b2-a90d-5e0dc8537f4c",
+    "tipo": "silla",
+    "x": 4.3,
+    "y": 4.5,
+    "ancho": 0.45,
+    "fondo": 0.45,
+    "alto": 0.85,
+    "rot": 270
+   },
+   {
+    "id": "6a4a0910-e0c0-4738-a2bf-9a24e45e9d36",
+    "tipo": "fregadero",
+    "x": 4.2,
+    "y": 6.65,
+    "ancho": 0.8,
+    "fondo": 0.6,
+    "alto": 0.9,
+    "rot": 0
+   },
+   {
+    "id": "ff3a4afb-895f-40dd-baa4-445a63ca821b",
+    "tipo": "lavavajillas",
+    "x": 3.5,
+    "y": 6.65,
+    "ancho": 0.6,
+    "fondo": 0.6,
+    "alto": 0.85,
+    "rot": 0
+   },
+   {
+    "id": "204445c3-d910-4c43-ac1e-92ae7e79ac28",
+    "tipo": "lavadora",
+    "x": 2.9,
+    "y": 6.65,
+    "ancho": 0.6,
+    "fondo": 0.6,
+    "alto": 0.85,
+    "rot": 0
+   },
+   {
+    "id": "d139fa80-4609-4f66-8c40-a57120531384",
+    "tipo": "cocina",
+    "x": 2.2,
+    "y": 6.65,
+    "ancho": 0.6,
+    "fondo": 0.6,
+    "alto": 0.9,
+    "rot": 0
+   },
+   {
+    "id": "317e92e8-88b8-493e-b31f-4483b7084fdf",
+    "tipo": "mueble-bajo",
+    "x": 1.2,
+    "y": 6.65,
+    "ancho": 1.2,
+    "fondo": 0.6,
+    "alto": 0.9,
+    "rot": 0
+   },
+   {
+    "id": "12206f92-39e8-4f52-8516-eca27c0fbeed",
+    "tipo": "frigorifico",
+    "x": 0.5,
+    "y": 5.5,
+    "ancho": 0.6,
+    "fondo": 0.65,
+    "alto": 1.9,
+    "rot": 90
+   },
+   {
+    "id": "530a9b15-3dab-4fc6-a2c1-d9d10a3d6192",
+    "tipo": "cama-doble",
+    "x": 7.6,
+    "y": 1.2,
+    "ancho": 1.5,
+    "fondo": 2,
+    "alto": 0.5,
+    "rot": 180
+   },
+   {
+    "id": "b2af98f7-88f8-4391-a43d-1a01f7af6d8c",
+    "tipo": "armario",
+    "x": 5.2,
+    "y": 1.2,
+    "ancho": 1.8,
+    "fondo": 0.6,
+    "alto": 2.3,
+    "rot": 90
+   },
+   {
+    "id": "a7a265d4-0472-4fcc-9d24-1627a1af0038",
+    "tipo": "cama",
+    "x": 8.8,
+    "y": 5.9,
+    "ancho": 0.9,
+    "fondo": 2,
+    "alto": 0.5,
+    "rot": 0
+   },
+   {
+    "id": "c67ae752-c391-420d-824f-1da4744d60db",
+    "tipo": "escritorio",
+    "x": 7.7,
+    "y": 6.65,
+    "ancho": 1.2,
+    "fondo": 0.6,
+    "alto": 0.75,
+    "rot": 0
+   },
+   {
+    "id": "6d290a2d-9896-4352-9c2c-d70d67c3ea93",
+    "tipo": "ducha",
+    "x": 5.35,
+    "y": 6.35,
+    "ancho": 0.8,
+    "fondo": 1.2,
+    "alto": 0.06,
+    "rot": 0
+   },
+   {
+    "id": "cde06712-2dec-4d32-b1bc-09103684b688",
+    "tipo": "inodoro",
+    "x": 5.2,
+    "y": 5.2,
+    "ancho": 0.38,
+    "fondo": 0.65,
+    "alto": 0.4,
+    "rot": 90
+   },
+   {
+    "id": "e9368069-2e8f-4f3f-866c-912b61efa6fd",
+    "tipo": "lavabo",
+    "x": 6.45,
+    "y": 5.2,
+    "ancho": 0.6,
+    "fondo": 0.45,
+    "alto": 0.85,
+    "rot": 270
+   },
+   {
+    "id": "5f2b1327-4bf5-443c-a5ca-aaccdfd52bfd",
+    "tipo": "bajante",
+    "x": 4.95,
+    "y": 5.6,
+    "ancho": 0.15,
+    "fondo": 0.15,
+    "alto": 2.5,
+    "rot": 0
+   },
+   {
+    "id": "72488cd1-ff98-48e9-9a21-56d411d4da9b",
+    "tipo": "termo",
+    "x": 0.35,
+    "y": 4.75,
+    "ancho": 0.45,
+    "fondo": 0.45,
+    "alto": 0.8,
+    "rot": 0
+   },
+   {
+    "id": "dac1db5a-0862-46dc-b894-a237b8d055c0",
+    "tipo": "llave",
+    "x": 0.25,
+    "y": 5,
+    "ancho": 0.15,
+    "fondo": 0.15,
+    "alto": 0.15,
+    "rot": 0
+   }
+  ],
+  "partidas": [
+   {
+    "id": "6ab2f0aa-4068-42a6-8eff-550d37893179",
+    "clave": "dem-tabique",
+    "gremio": "demolicion",
+    "nombre": "Demolición de tabique",
+    "unidad": "m²",
+    "cantidad": 12,
+    "material": 0.13,
+    "manoObra": 6.34,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "8926257e-c54e-40f9-93fb-914ba8a30bed",
+    "clave": "dem-alicatado",
+    "gremio": "demolicion",
+    "nombre": "Retirada de alicatado del baño",
+    "unidad": "m²",
+    "cantidad": 21.9,
+    "material": 0.24,
+    "manoObra": 12.06,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "d28037a8-d119-4ffc-bd4f-45f0b122a56a",
+    "clave": "dem-escombro",
+    "gremio": "demolicion",
+    "nombre": "Contenedor y gestión de escombros",
+    "unidad": "ud",
+    "cantidad": 1,
+    "material": 250,
+    "manoObra": 0,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "aa5a9161-16a2-4b9d-9fe8-bcf69ee4b1ad",
+    "clave": "alb-imper",
+    "gremio": "albanileria",
+    "nombre": "Impermeabilización de zona húmeda",
+    "unidad": "m²",
+    "cantidad": 11,
+    "material": 14,
+    "manoObra": 14,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "0408f35a-a0ec-49f4-b1b8-a17c3cd4e55a",
+    "clave": "alb-alicatado",
+    "gremio": "albanileria",
+    "nombre": "Alicatado de baño",
+    "unidad": "m²",
+    "cantidad": 21.9,
+    "material": 17.35,
+    "manoObra": 18.14,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "b3ed724f-8cb0-4011-a459-40db8b7ac4c6",
+    "clave": "alb-solado",
+    "gremio": "albanileria",
+    "nombre": "Suelo de gres en baño",
+    "unidad": "m²",
+    "cantidad": 5,
+    "material": 40.17,
+    "manoObra": 18.17,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "ab975d15-f384-4da7-ae9c-d27a4d71ef47",
+    "clave": "ele-circuitos",
+    "gremio": "electricidad",
+    "nombre": "Circuitos empotrados",
+    "unidad": "m",
+    "cantidad": 187,
+    "material": 1.9,
+    "manoObra": 3.48,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "cc8ad430-e145-4069-a0fe-574123f22caa",
+    "clave": "ele-enchufes",
+    "gremio": "electricidad",
+    "nombre": "Bases de enchufe",
+    "unidad": "ud",
+    "cantidad": 21,
+    "material": 10.44,
+    "manoObra": 5.21,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "5791753e-4cbd-4c72-8c53-91b9727ec4ce",
+    "clave": "ele-luces",
+    "gremio": "electricidad",
+    "nombre": "Punto de luz con interruptor",
+    "unidad": "ud",
+    "cantidad": 9,
+    "material": 14,
+    "manoObra": 18,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "411ccedd-644b-4aff-bdab-9dfacdd368f4",
+    "clave": "ele-cuadro",
+    "gremio": "electricidad",
+    "nombre": "Cuadro con protecciones y certificado de instalador",
+    "unidad": "ud",
+    "cantidad": 1,
+    "material": 260,
+    "manoObra": 380,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "d63e10c8-51e9-4fa3-803a-dcc505664514",
+    "clave": "fon-bano",
+    "gremio": "fontaneria",
+    "nombre": "Red de agua de baño en PEX",
+    "unidad": "ud",
+    "cantidad": 1,
+    "material": 241.54,
+    "manoObra": 368.64,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "cb128c63-f258-4445-9bc2-54197f1d6773",
+    "clave": "fon-cocina",
+    "gremio": "fontaneria",
+    "nombre": "Red de agua de cocina en PEX",
+    "unidad": "ud",
+    "cantidad": 1,
+    "material": 166.09,
+    "manoObra": 196.14,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "8a3b7269-f1b3-4ff2-9ffb-2e8000e817b5",
+    "clave": "fon-desagues",
+    "gremio": "fontaneria",
+    "nombre": "Red de desagües en PVC",
+    "unidad": "ud",
+    "cantidad": 2,
+    "material": 90,
+    "manoObra": 180,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "5debf9c5-c0c2-4fd7-9a18-2d78bc3c7be6",
+    "clave": "fon-sanitarios",
+    "gremio": "fontaneria",
+    "nombre": "Lavabo, inodoro o bidé, con montaje",
+    "unidad": "ud",
+    "cantidad": 2,
+    "material": 161.88,
+    "manoObra": 33.6,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com (un tercio del conjunto)"
+   },
+   {
+    "id": "c7bfa26e-73ee-47d8-aba3-8619308f5861",
+    "clave": "fon-ducha",
+    "gremio": "fontaneria",
+    "nombre": "Plato de ducha o bañera, grifería y mampara",
+    "unidad": "ud",
+    "cantidad": 1,
+    "material": 480,
+    "manoObra": 200,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "a9254e8b-103a-4475-b8b4-f4a3351fd0a5",
+    "clave": "aca-suelo",
+    "gremio": "acabados",
+    "nombre": "Suelo laminado con rodapié",
+    "unidad": "m²",
+    "cantidad": 55.7,
+    "material": 20,
+    "manoObra": 12,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "852cb438-25cb-498e-91c5-33cc611c845e",
+    "clave": "aca-pintura",
+    "gremio": "acabados",
+    "nombre": "Pintura de paredes y techos",
+    "unidad": "m²",
+    "cantidad": 195.3,
+    "material": 2,
+    "manoObra": 6,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "e0bc8d1f-27dd-439a-94fa-f96d297866b4",
+    "clave": "aca-puertas",
+    "gremio": "acabados",
+    "nombre": "Puerta de paso con montaje",
+    "unidad": "ud",
+    "cantidad": 5,
+    "material": 190,
+    "manoObra": 90,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "2f09a389-cbc4-48d7-8e44-9f7da7c5d419",
+    "clave": "aca-ventanas",
+    "gremio": "acabados",
+    "nombre": "Ventana con doble acristalamiento",
+    "unidad": "ud",
+    "cantidad": 5,
+    "material": 420,
+    "manoObra": 120,
+    "hagoYo": false,
+    "origenPrecio": "Estimación propia sin contrastar: pide precio"
+   },
+   {
+    "id": "2e2d87a0-54c8-48aa-904c-375d5a67d50a",
+    "clave": "aca-cocina",
+    "gremio": "acabados",
+    "nombre": "Muebles de cocina (3,5 m)",
+    "unidad": "ud",
+    "cantidad": 1,
+    "material": 905.6,
+    "manoObra": 335.45,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   },
+   {
+    "id": "71e90b56-37c4-4f22-a6ba-1304c5c0183e",
+    "clave": "aca-encimera",
+    "gremio": "acabados",
+    "nombre": "Encimera de cuarzo (3,5 m)",
+    "unidad": "ud",
+    "cantidad": 1,
+    "material": 323.76,
+    "manoObra": 214.35,
+    "hagoYo": false,
+    "origenPrecio": "CYPE 2026, vía observatorio construiaapp.com"
+   }
+  ],
+  "compras": [
+   {
+    "clave": "m:dem-escombro",
+    "nombre": "Contenedor o sacas de escombro",
+    "gremio": "demolicion",
+    "neto": 2.5,
+    "unidadNeta": "m³",
+    "formato": "saca",
+    "envase": 1,
+    "cantidad": 3,
+    "unidad": "sacas de 1 m³",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Volumen de tabiques y alicatado que se retiran, más un 35 % porque suelto abulta más. Sin contar suelos ni muebles viejos.",
+    "fuente": null,
+    "id": "02f1eede-cace-4075-a4e5-757b58991fa2",
+    "comprado": false
+   },
+   {
+    "clave": "m:imp-membrana",
+    "nombre": "Membrana impermeabilizante líquida",
+    "gremio": "albanileria",
+    "neto": 13.2,
+    "unidadNeta": "kg",
+    "formato": "cubo",
+    "envase": 5,
+    "cantidad": 3,
+    "unidad": "cubos de 5 kg",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Suelo del baño más 6 m² de pared de ducha por baño: 11 m² × 1,2 kg.",
+    "fuente": {
+     "titulo": "Ficha de Sikalastic-260: 1,2 kg/m² en dos capas",
+     "url": "https://esp.sika.com/dam/dms/es01/l/sikalastic-260-stopaqua.pdf"
+    },
+    "id": "5131b72d-3ff5-4dad-9422-3c0599ad4ece",
+    "comprado": false
+   },
+   {
+    "clave": "m:imp-banda",
+    "nombre": "Banda de refuerzo para esquinas",
+    "gremio": "albanileria",
+    "neto": 10.6,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 10,
+    "cantidad": 2,
+    "unidad": "rollos de 10 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Perímetro del baño más un 10 %. Añade las esquinas verticales de la ducha.",
+    "fuente": null,
+    "id": "af79551e-574a-4b75-af91-ded3a0f54580",
+    "comprado": false
+   },
+   {
+    "clave": "m:ali",
+    "nombre": "Azulejo de baño",
+    "gremio": "albanileria",
+    "neto": 24,
+    "unidadNeta": "m²",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 24,
+    "unidad": "m²",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "21,9 m² de pared de baño más un 10 % para cortes y roturas. Si lo colocas en diagonal, sube al 15 %.",
+    "fuente": null,
+    "id": "f541d5de-65de-41b6-81dc-8621817f8940",
+    "comprado": false
+   },
+   {
+    "clave": "m:ali-cola",
+    "nombre": "Adhesivo para pared de baño",
+    "gremio": "albanileria",
+    "neto": 109.3,
+    "unidadNeta": "kg",
+    "formato": "saco",
+    "envase": 25,
+    "cantidad": 5,
+    "unidad": "sacos de 25 kg",
+    "precio": 7.95,
+    "origenPrecio": "Obramat, dic. 2026",
+    "urlPrecio": "https://www.obramat.es/productos/cemento-cola-aplicacer-super-porcelanico-c2te-25kg-gris-25060274.html",
+    "precioPropio": false,
+    "detalle": "21,9 m² × 5 kg. Con piezas grandes o doble encolado hace falta más.",
+    "fuente": {
+     "titulo": "Ficha de Tector Cola Plus: 5 a 6 kg/m² con llana de 10 mm",
+     "url": "https://www.holcim.es/sites/spain/files/documents/tector_cola_plus.pdf"
+    },
+    "id": "e0bbeca0-c1b8-4403-98e4-0a3605556d4e",
+    "comprado": false
+   },
+   {
+    "clave": "m:ali-junta",
+    "nombre": "Mortero de juntas para pared de baño",
+    "gremio": "albanileria",
+    "neto": 4.1,
+    "unidadNeta": "kg",
+    "formato": "bolsa",
+    "envase": 2,
+    "cantidad": 3,
+    "unidad": "bolsas de 2 kg",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Para piezas de 30 × 60 cm, 9 mm de grosor y junta de 2 mm. Con piezas pequeñas hace falta bastante más.",
+    "fuente": {
+     "titulo": "Fórmula de la ficha SikaCeram-650 Classic",
+     "url": "https://esp.sika.com/dam/dms/es01/s/sikaceram_-650_classic.pdf"
+    },
+    "id": "69fc03d3-9d8c-4e13-871d-86da0775db2d",
+    "comprado": false
+   },
+   {
+    "clave": "m:sol",
+    "nombre": "Baldosa de suelo de baño",
+    "gremio": "albanileria",
+    "neto": 5.5,
+    "unidadNeta": "m²",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 6,
+    "unidad": "m²",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "5 m² de suelo de baño más un 10 % para cortes y roturas. Si lo colocas en diagonal, sube al 15 %.",
+    "fuente": null,
+    "id": "a3b26039-61eb-4c3b-b6c5-f8cdd664bb81",
+    "comprado": false
+   },
+   {
+    "clave": "m:sol-cola",
+    "nombre": "Adhesivo para suelo de baño",
+    "gremio": "albanileria",
+    "neto": 24.8,
+    "unidadNeta": "kg",
+    "formato": "saco",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "saco de 25 kg",
+    "precio": 7.95,
+    "origenPrecio": "Obramat, dic. 2026",
+    "urlPrecio": "https://www.obramat.es/productos/cemento-cola-aplicacer-super-porcelanico-c2te-25kg-gris-25060274.html",
+    "precioPropio": false,
+    "detalle": "5 m² × 5 kg. Con piezas grandes o doble encolado hace falta más.",
+    "fuente": {
+     "titulo": "Ficha de Tector Cola Plus: 5 a 6 kg/m² con llana de 10 mm",
+     "url": "https://www.holcim.es/sites/spain/files/documents/tector_cola_plus.pdf"
+    },
+    "id": "f9a507f2-a52b-45bd-ac46-1c2b33680bed",
+    "comprado": false
+   },
+   {
+    "clave": "m:sol-junta",
+    "nombre": "Mortero de juntas para suelo de baño",
+    "gremio": "albanileria",
+    "neto": 0.9,
+    "unidadNeta": "kg",
+    "formato": "bolsa",
+    "envase": 2,
+    "cantidad": 1,
+    "unidad": "bolsa de 2 kg",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Para piezas de 30 × 60 cm, 9 mm de grosor y junta de 2 mm. Con piezas pequeñas hace falta bastante más.",
+    "fuente": {
+     "titulo": "Fórmula de la ficha SikaCeram-650 Classic",
+     "url": "https://esp.sika.com/dam/dms/es01/s/sikaceram_-650_classic.pdf"
+    },
+    "id": "9a3aa689-1eb8-4628-bffb-d38d8602d2eb",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-1.5-fase",
+    "nombre": "Cable H07V-K 1,5 mm² negro o marrón (fase y retornos)",
+    "gremio": "electricidad",
+    "neto": 66,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 100,
+    "cantidad": 1,
+    "unidad": "rollo de 100 m",
+    "precio": 25,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/cables-electricos-1-5-mm",
+    "precioPropio": false,
+    "detalle": "C1: 57 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "215cd6a0-5384-462b-8a8d-0f4fc4275704",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-1.5-neutro",
+    "nombre": "Cable H07V-K 1,5 mm² azul (neutro)",
+    "gremio": "electricidad",
+    "neto": 30.4,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 100,
+    "cantidad": 1,
+    "unidad": "rollo de 100 m",
+    "precio": 25,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/cables-electricos-1-5-mm",
+    "precioPropio": false,
+    "detalle": "C1: 26 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "2f9e39d6-d354-44ac-becc-781ab4175b88",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-1.5-tierra",
+    "nombre": "Cable H07V-K 1,5 mm² amarillo-verde (tierra)",
+    "gremio": "electricidad",
+    "neto": 30.4,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 100,
+    "cantidad": 1,
+    "unidad": "rollo de 100 m",
+    "precio": 25,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/cables-electricos-1-5-mm",
+    "precioPropio": false,
+    "detalle": "C1: 26 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "420f0662-397b-4d93-8efd-c5bcadc60601",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-2.5-fase",
+    "nombre": "Cable H07V-K 2,5 mm² negro o marrón (fase y retornos)",
+    "gremio": "electricidad",
+    "neto": 100.5,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 100,
+    "cantidad": 2,
+    "unidad": "rollos de 100 m",
+    "precio": 39.95,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/cables-de-2-5-mm",
+    "precioPropio": false,
+    "detalle": "C2 y C5: 87 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "f805945b-e989-4161-8f1f-995d0ab41ec0",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-2.5-neutro",
+    "nombre": "Cable H07V-K 2,5 mm² azul (neutro)",
+    "gremio": "electricidad",
+    "neto": 100.5,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 100,
+    "cantidad": 2,
+    "unidad": "rollos de 100 m",
+    "precio": 39.95,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/cables-de-2-5-mm",
+    "precioPropio": false,
+    "detalle": "C2 y C5: 87 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "f5618f25-9482-400d-8b8f-ba24c35201b4",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-2.5-tierra",
+    "nombre": "Cable H07V-K 2,5 mm² amarillo-verde (tierra)",
+    "gremio": "electricidad",
+    "neto": 100.5,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 100,
+    "cantidad": 2,
+    "unidad": "rollos de 100 m",
+    "precio": 39.95,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/cables-de-2-5-mm",
+    "precioPropio": false,
+    "detalle": "C2 y C5: 87 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "d2217596-7b44-41d0-b6b8-92944bd00d2f",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-4-fase",
+    "nombre": "Cable H07V-K 4 mm² negro o marrón (fase y retornos)",
+    "gremio": "electricidad",
+    "neto": 22.9,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "rollo de 25 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "C4: 20 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "5347cb65-6daa-40fe-8e7a-8f23f59f9a9d",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-4-neutro",
+    "nombre": "Cable H07V-K 4 mm² azul (neutro)",
+    "gremio": "electricidad",
+    "neto": 22.9,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "rollo de 25 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "C4: 20 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "d7ce6c22-2062-4119-a5d7-fd46b7aa5ee3",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-4-tierra",
+    "nombre": "Cable H07V-K 4 mm² amarillo-verde (tierra)",
+    "gremio": "electricidad",
+    "neto": 22.9,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "rollo de 25 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "C4: 20 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "cb86f980-9c3f-4ad0-a6da-aa1f22352f3d",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-6-fase",
+    "nombre": "Cable H07V-K 6 mm² negro o marrón (fase y retornos)",
+    "gremio": "electricidad",
+    "neto": 15.4,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "rollo de 25 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "C3: 13 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "c6d337c7-9310-4d13-83ed-263255249d82",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-6-neutro",
+    "nombre": "Cable H07V-K 6 mm² azul (neutro)",
+    "gremio": "electricidad",
+    "neto": 15.4,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "rollo de 25 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "C3: 13 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "7daab608-12da-46b0-86a7-e6f3870e9b45",
+    "comprado": false
+   },
+   {
+    "clave": "m:cable-6-tierra",
+    "nombre": "Cable H07V-K 6 mm² amarillo-verde (tierra)",
+    "gremio": "electricidad",
+    "neto": 15.4,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "rollo de 25 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "C3: 13 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": null,
+    "id": "a4310055-0887-4344-b90a-f3d7cbeed182",
+    "comprado": false
+   },
+   {
+    "clave": "m:corrugado-16",
+    "nombre": "Tubo corrugado 16 mm",
+    "gremio": "electricidad",
+    "neto": 48.2,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 100,
+    "cantidad": 1,
+    "unidad": "rollo de 100 m",
+    "precio": 14.95,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/rollo-tubo-corrugado",
+    "precioPropio": false,
+    "detalle": "C1: 42 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "c04bb1d3-fbd6-4dec-8a7d-4fde0163260a",
+    "comprado": false
+   },
+   {
+    "clave": "m:corrugado-20",
+    "nombre": "Tubo corrugado 20 mm",
+    "gremio": "electricidad",
+    "neto": 123.4,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 100,
+    "cantidad": 2,
+    "unidad": "rollos de 100 m",
+    "precio": 15.75,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/rollo-tubo-corrugado",
+    "precioPropio": false,
+    "detalle": "C2 y C4 y C5: 107 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "666a4812-dd53-48b6-bcbe-4269cac11d4b",
+    "comprado": false
+   },
+   {
+    "clave": "m:corrugado-25",
+    "nombre": "Tubo corrugado 25 mm",
+    "gremio": "electricidad",
+    "neto": 15.4,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 75,
+    "cantidad": 1,
+    "unidad": "rollo de 75 m",
+    "precio": 15.4,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/rollo-tubo-corrugado",
+    "precioPropio": false,
+    "detalle": "C3: 13 m más un 15 % de margen. Recorrido supuesto por el techo: mídelo antes de comprar.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "971343d5-6a17-41fd-8c1b-76a23276baae",
+    "comprado": false
+   },
+   {
+    "clave": "m:mec-enchufe",
+    "nombre": "Base de enchufe 16 A con tierra, tapa y marco",
+    "gremio": "electricidad",
+    "neto": 20,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 20,
+    "unidad": "ud",
+    "precio": 12.26,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Los que has colocado en el plano.",
+    "fuente": null,
+    "id": "72fd6762-1558-4987-a70c-ae8c6a6d4e02",
+    "comprado": false
+   },
+   {
+    "clave": "m:mec-toma25",
+    "nombre": "Base de 25 A para cocina y horno",
+    "gremio": "electricidad",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Los que has colocado en el plano.",
+    "fuente": null,
+    "id": "ea33f46d-680c-4d87-9a00-256d2f62d756",
+    "comprado": false
+   },
+   {
+    "clave": "m:mec-interruptor",
+    "nombre": "Interruptor con tecla y marco",
+    "gremio": "electricidad",
+    "neto": 5,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 5,
+    "unidad": "ud",
+    "precio": 12.4,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Los que has colocado en el plano.",
+    "fuente": null,
+    "id": "05a3cad7-6711-4710-b042-021b43147590",
+    "comprado": false
+   },
+   {
+    "clave": "m:mec-cajas",
+    "nombre": "Caja de empotrar para mecanismo",
+    "gremio": "electricidad",
+    "neto": 26,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 26,
+    "unidad": "ud",
+    "precio": 0.4,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Una por enchufe, interruptor, conmutador y toma de cocina.",
+    "fuente": null,
+    "id": "0b3c72f2-9c82-464f-ae56-297c56c08261",
+    "comprado": false
+   },
+   {
+    "clave": "m:mec-registro",
+    "nombre": "Caja de registro con tapa",
+    "gremio": "electricidad",
+    "neto": 6,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 6,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: una por habitación. Coloca las reales en el plano si llevas más.",
+    "fuente": null,
+    "id": "20c6079f-5224-44c2-ad47-2868f465d37b",
+    "comprado": false
+   },
+   {
+    "clave": "m:conectores",
+    "nombre": "Conector o regleta de empalme",
+    "gremio": "electricidad",
+    "neto": 90,
+    "unidadNeta": "ud",
+    "formato": "caja",
+    "envase": 50,
+    "cantidad": 2,
+    "unidad": "cajas de 50 ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: tres por punto, uno para cada conductor.",
+    "fuente": null,
+    "id": "39d2a104-a5f2-424a-85e7-25b74eb20985",
+    "comprado": false
+   },
+   {
+    "clave": "m:luminarias",
+    "nombre": "Lámpara o plafón",
+    "gremio": "electricidad",
+    "neto": 9,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 9,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Uno por punto de luz. En el baño, elige una apta para su volumen.",
+    "fuente": null,
+    "id": "77771bbc-0e6e-48a8-a0d7-43bb31b2b8b5",
+    "comprado": false
+   },
+   {
+    "clave": "m:yeso-rozas",
+    "nombre": "Yeso o mortero para tapar rozas",
+    "gremio": "electricidad",
+    "neto": 80.6,
+    "unidadNeta": "kg",
+    "formato": "saco",
+    "envase": 20,
+    "cantidad": 5,
+    "unidad": "sacos de 20 kg",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: 50 m de bajadas por pared, roza de 4 × 4 cm. No resta el hueco del tubo.",
+    "fuente": null,
+    "id": "577d7480-3cde-4cad-a1f7-56c8a93f5c9e",
+    "comprado": false
+   },
+   {
+    "clave": "m:cuadro",
+    "nombre": "Caja de cuadro eléctrico",
+    "gremio": "electricidad",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": 33.86,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Que tenga módulos libres para ampliar. El modelo lo fija tu instalador.",
+    "fuente": null,
+    "id": "3df1eb85-f395-4f93-9147-0e8e02847069",
+    "comprado": false
+   },
+   {
+    "clave": "m:iga",
+    "nombre": "Interruptor general automático",
+    "gremio": "electricidad",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": 50.9,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "El calibre depende de la potencia contratada: lo decide tu instalador. Precio de uno de 40 A.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "0437418f-a6a8-4808-b972-5678ca9a028a",
+    "comprado": false
+   },
+   {
+    "clave": "m:diferencial",
+    "nombre": "Diferencial de 30 mA",
+    "gremio": "electricidad",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": 113.41,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Uno por cada cinco circuitos como mínimo.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "fdc0c55f-5759-44d7-9ad8-d13adc38da7e",
+    "comprado": false
+   },
+   {
+    "clave": "m:sobretensiones",
+    "nombre": "Protector contra sobretensiones",
+    "gremio": "electricidad",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": 123.88,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Supuesto: confirma con tu instalador si hace falta en tu vivienda y cuál.",
+    "fuente": null,
+    "id": "5b63aac6-3a43-4b29-bae0-89c7c48b01f9",
+    "comprado": false
+   },
+   {
+    "clave": "m:auto-10",
+    "nombre": "Automático de 10 A",
+    "gremio": "electricidad",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": 17.04,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Uno para cada circuito: C1.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "63ed9f76-cf35-45a5-b457-9d323ff4a982",
+    "comprado": false
+   },
+   {
+    "clave": "m:auto-16",
+    "nombre": "Automático de 16 A",
+    "gremio": "electricidad",
+    "neto": 2,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 2,
+    "unidad": "ud",
+    "precio": 17.04,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Uno para cada circuito: C2 y C5.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "7713c52e-d9cc-43c7-acb5-f539661945ce",
+    "comprado": false
+   },
+   {
+    "clave": "m:auto-20",
+    "nombre": "Automático de 20 A",
+    "gremio": "electricidad",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": 17.04,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Uno para cada circuito: C4.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "d30e7438-4310-4534-aec3-9e39138a7258",
+    "comprado": false
+   },
+   {
+    "clave": "m:auto-25",
+    "nombre": "Automático de 25 A",
+    "gremio": "electricidad",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": 17.04,
+    "origenPrecio": "CYPE, dic. 2026, con 21 % de IVA",
+    "urlPrecio": "https://construiaapp.com/observatorio-precios",
+    "precioPropio": false,
+    "detalle": "Uno para cada circuito: C3.",
+    "fuente": {
+     "titulo": "REBT, ITC-BT-25 (RD 842/2002)",
+     "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=326_Reglamento_electrotecnico_para_baja_tension_e_ITC.pdf"
+    },
+    "id": "f6f75ea2-404d-43e2-a975-b2985013af32",
+    "comprado": false
+   },
+   {
+    "clave": "m:tubo-agua-PEX-20",
+    "nombre": "Tubo PEX 20 mm, agua fría y agua caliente",
+    "gremio": "fontaneria",
+    "neto": 25,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "rollo de 25 m",
+    "precio": 23.5,
+    "origenPrecio": "Obramat, nov. 2026",
+    "urlPrecio": "https://www.obramat.es/productos/rollo-20mm-25m-pex-a-10855131.html",
+    "precioPropio": false,
+    "detalle": "18,7 m dibujados y 4,1 m de bajadas a los aparatos, más un 10 %.",
+    "fuente": null,
+    "id": "abac8ec1-286f-4ceb-8dd7-b130d1c5dbb6",
+    "comprado": false
+   },
+   {
+    "clave": "m:tubo-agua-PEX-16",
+    "nombre": "Tubo PEX 16 mm, agua caliente y agua fría",
+    "gremio": "fontaneria",
+    "neto": 16.7,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 25,
+    "cantidad": 1,
+    "unidad": "rollo de 25 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "7,7 m dibujados y 7,6 m de bajadas a los aparatos, más un 10 %.",
+    "fuente": null,
+    "id": "6a548710-6781-4463-9027-2946b5d18f2c",
+    "comprado": false
+   },
+   {
+    "clave": "m:tubo-desague-PVC-110",
+    "nombre": "Tubo PVC 110 mm, desagüe",
+    "gremio": "fontaneria",
+    "neto": 0.3,
+    "unidadNeta": "m",
+    "formato": "barra",
+    "envase": 3,
+    "cantidad": 1,
+    "unidad": "barra de 3 m",
+    "precio": 6.21,
+    "origenPrecio": "Obramat, dic. 2026",
+    "urlPrecio": "https://www.obramat.es/productos/tubo-110mm-3m-pvc-10106803.html",
+    "precioPropio": false,
+    "detalle": "0,3 m dibujados, más un 10 %.",
+    "fuente": null,
+    "id": "c074aee7-b92d-4ab8-86df-a2b726a8693c",
+    "comprado": false
+   },
+   {
+    "clave": "m:tubo-desague-PVC-50",
+    "nombre": "Tubo PVC 50 mm, desagüe",
+    "gremio": "fontaneria",
+    "neto": 4,
+    "unidadNeta": "m",
+    "formato": "barra",
+    "envase": 3,
+    "cantidad": 2,
+    "unidad": "barras de 3 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "3,6 m dibujados, más un 10 %.",
+    "fuente": null,
+    "id": "054abf72-e36e-47fc-b314-d3d061dd08a7",
+    "comprado": false
+   },
+   {
+    "clave": "m:tubo-desague-PVC-40",
+    "nombre": "Tubo PVC 40 mm, desagüe",
+    "gremio": "fontaneria",
+    "neto": 1.7,
+    "unidadNeta": "m",
+    "formato": "barra",
+    "envase": 3,
+    "cantidad": 1,
+    "unidad": "barra de 3 m",
+    "precio": 2.37,
+    "origenPrecio": "Obramat, dic. 2026",
+    "urlPrecio": "https://www.obramat.es/productos/tubo-40mm-3m-pvc-10309432.html",
+    "precioPropio": false,
+    "detalle": "1,5 m dibujados, más un 10 %.",
+    "fuente": null,
+    "id": "dd28e400-4900-4c1d-ba3f-79448daf38f3",
+    "comprado": false
+   },
+   {
+    "clave": "m:codos-agua",
+    "nombre": "Codo de agua para PEX",
+    "gremio": "fontaneria",
+    "neto": 14,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 14,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "5 giros dibujados y uno por cada una de las 9 tomas. Elige el diámetro de cada tramo.",
+    "fuente": null,
+    "id": "a0613e6d-bf1f-429a-a1df-2c8440761058",
+    "comprado": false
+   },
+   {
+    "clave": "m:tes-agua",
+    "nombre": "Te de derivación para PEX",
+    "gremio": "fontaneria",
+    "neto": 7,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 7,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: una por toma menos la última de cada red. Con colectores no hacen falta.",
+    "fuente": null,
+    "id": "84425e9b-b25b-4bc8-a85f-aa3292d26051",
+    "comprado": false
+   },
+   {
+    "clave": "m:codo-placa",
+    "nombre": "Codo con placa para fijar la toma a la pared",
+    "gremio": "fontaneria",
+    "neto": 9,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 9,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Uno por toma de agua fría o caliente.",
+    "fuente": null,
+    "id": "439d54c1-c21d-47b0-b113-15ebdcca2c13",
+    "comprado": false
+   },
+   {
+    "clave": "m:llave-corte",
+    "nombre": "Llave de corte empotrada",
+    "gremio": "fontaneria",
+    "neto": 4,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 4,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Una de fría y otra de caliente por baño y cocina.",
+    "fuente": null,
+    "id": "796f76c9-5037-4e04-ae5b-e252da3821a6",
+    "comprado": false
+   },
+   {
+    "clave": "m:llaves",
+    "nombre": "Llave de escuadra",
+    "gremio": "fontaneria",
+    "neto": 7,
+    "unidadNeta": "ud",
+    "formato": "pack",
+    "envase": 2,
+    "cantidad": 4,
+    "unidad": "packs de 2 ud",
+    "precio": 4.99,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/v/llave-escuadra-1-2-3-8",
+    "precioPropio": false,
+    "detalle": "Una por toma de lavabo, bidé, fregadero, inodoro, lavadora y lavavajillas.",
+    "fuente": null,
+    "id": "88183084-299d-41ec-b5bd-5eb489817f80",
+    "comprado": false
+   },
+   {
+    "clave": "m:latiguillos",
+    "nombre": "Latiguillo flexible",
+    "gremio": "fontaneria",
+    "neto": 5,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 5,
+    "unidad": "ud",
+    "precio": 1.75,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/latiguillo-acero-inox-h-3-8-h-3-8-40-cm-8424902372638",
+    "precioPropio": false,
+    "detalle": "Uno por llave de lavabo, bidé, fregadero e inodoro. Muchos grifos ya lo traen.",
+    "fuente": null,
+    "id": "b649e6f1-c20c-4f17-bb6f-38aba5df85ca",
+    "comprado": false
+   },
+   {
+    "clave": "m:coquilla",
+    "nombre": "Coquilla aislante para agua caliente",
+    "gremio": "fontaneria",
+    "neto": 14.5,
+    "unidadNeta": "m",
+    "formato": "tira",
+    "envase": 2,
+    "cantidad": 8,
+    "unidad": "tiras de 2 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Longitud de agua caliente dibujada más un 10 %.",
+    "fuente": null,
+    "id": "18d76496-d18c-46e2-8786-8ba4b2c57331",
+    "comprado": false
+   },
+   {
+    "clave": "m:teflon",
+    "nombre": "Rollo de teflón o sellador de roscas",
+    "gremio": "fontaneria",
+    "neto": 2,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 2,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: uno cada ocho tomas.",
+    "fuente": null,
+    "id": "b3e3221b-6ed8-497d-a958-a1aa2c3ce0ca",
+    "comprado": false
+   },
+   {
+    "clave": "m:codos-pvc",
+    "nombre": "Codo de PVC para desagüe",
+    "gremio": "fontaneria",
+    "neto": 8,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 8,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Giros dibujados más uno por aparato. Elige el diámetro de cada tramo.",
+    "fuente": null,
+    "id": "9ad0e3ed-05f5-4edd-8b1c-4146d58ce530",
+    "comprado": false
+   },
+   {
+    "clave": "m:deriv-pvc",
+    "nombre": "Derivación de PVC",
+    "gremio": "fontaneria",
+    "neto": 5,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 5,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: una por aparato menos el último.",
+    "fuente": null,
+    "id": "38030770-f75c-4de1-9704-586ed74e9f5c",
+    "comprado": false
+   },
+   {
+    "clave": "m:sifones",
+    "nombre": "Sifón",
+    "gremio": "fontaneria",
+    "neto": 4,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 4,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Uno por lavabo, bidé, fregadero, lavadora y lavavajillas. No pongas dos sifones seguidos.",
+    "fuente": null,
+    "id": "17fdc533-f7a2-46da-bc92-94ac5c3aad3f",
+    "comprado": false
+   },
+   {
+    "clave": "m:cola-pvc",
+    "nombre": "Adhesivo para PVC",
+    "gremio": "fontaneria",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Un bote para toda la instalación.",
+    "fuente": null,
+    "id": "f24795fc-5131-4784-973d-a1bbbe1e730c",
+    "comprado": false
+   },
+   {
+    "clave": "m:abrazaderas",
+    "nombre": "Abrazadera para tubo",
+    "gremio": "fontaneria",
+    "neto": 32,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 32,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: una por metro. Elige el diámetro de cada tramo.",
+    "fuente": null,
+    "id": "02233d67-5b9f-46b5-8808-f2ad242bb906",
+    "comprado": false
+   },
+   {
+    "clave": "m:san-lavabo",
+    "nombre": "Lavabo",
+    "gremio": "fontaneria",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Según los aparatos del plano.",
+    "fuente": null,
+    "id": "7ca830b0-3baf-4d9e-a364-a73fd534edb0",
+    "comprado": false
+   },
+   {
+    "clave": "m:san-inodoro",
+    "nombre": "Inodoro con cisterna",
+    "gremio": "fontaneria",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Según los aparatos del plano.",
+    "fuente": null,
+    "id": "622149b2-cf3a-4bb3-b64c-b685e9378d52",
+    "comprado": false
+   },
+   {
+    "clave": "m:san-grifo",
+    "nombre": "Grifo de lavabo o bidé",
+    "gremio": "fontaneria",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Según los aparatos del plano.",
+    "fuente": null,
+    "id": "6dfdb9c6-f00f-45e6-b5e2-d23902f10c3b",
+    "comprado": false
+   },
+   {
+    "clave": "m:san-ducha",
+    "nombre": "Plato de ducha con válvula sifónica",
+    "gremio": "fontaneria",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Según los aparatos del plano.",
+    "fuente": null,
+    "id": "11fb11dd-b6c8-49d8-b7a4-b0af2bed3402",
+    "comprado": false
+   },
+   {
+    "clave": "m:san-grifo-ducha",
+    "nombre": "Grifo de ducha o bañera",
+    "gremio": "fontaneria",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Según los aparatos del plano.",
+    "fuente": null,
+    "id": "fa79317e-96f9-4e01-a342-fbe7e92c7ac7",
+    "comprado": false
+   },
+   {
+    "clave": "m:san-mampara",
+    "nombre": "Mampara",
+    "gremio": "fontaneria",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Según los aparatos del plano.",
+    "fuente": null,
+    "id": "b610b23b-5a3b-44e9-af86-43571b802e12",
+    "comprado": false
+   },
+   {
+    "clave": "m:silicona",
+    "nombre": "Silicona para baño",
+    "gremio": "fontaneria",
+    "neto": 2,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 2,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: dos cartuchos por baño.",
+    "fuente": null,
+    "id": "ab381c5f-ee93-40f8-a735-3eee4d7a24eb",
+    "comprado": false
+   },
+   {
+    "clave": "m:suelo-madera",
+    "nombre": "Suelo laminado o de madera",
+    "gremio": "acabados",
+    "neto": 61.3,
+    "unidadNeta": "m²",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 62,
+    "unidad": "m²",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "55,7 m² más un 10 % para cortes.",
+    "fuente": null,
+    "id": "aa831bfe-5229-456a-aa15-3516cdcfcaa1",
+    "comprado": false
+   },
+   {
+    "clave": "m:suelo-base",
+    "nombre": "Lámina base para suelo flotante",
+    "gremio": "acabados",
+    "neto": 58.5,
+    "unidadNeta": "m²",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 59,
+    "unidad": "m²",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "55,7 m² más un 5 % de solape. Algunos suelos ya la llevan pegada.",
+    "fuente": null,
+    "id": "c77c4358-9486-403b-a125-a3ba39d98a9d",
+    "comprado": false
+   },
+   {
+    "clave": "m:rodapie",
+    "nombre": "Rodapié",
+    "gremio": "acabados",
+    "neto": 59.2,
+    "unidadNeta": "m",
+    "formato": "barra",
+    "envase": 2.4,
+    "cantidad": 25,
+    "unidad": "barras de 2,4 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Perímetro de las habitaciones menos los pasos de puerta, más un 10 %. Incluye las zonas detrás de los muebles.",
+    "fuente": null,
+    "id": "08b7aec6-bdbd-4daf-b317-497de33ffe40",
+    "comprado": false
+   },
+   {
+    "clave": "m:pintura",
+    "nombre": "Pintura plástica para paredes y techos",
+    "gremio": "acabados",
+    "neto": 39.1,
+    "unidadNeta": "L",
+    "formato": "cubo",
+    "envase": 15,
+    "cantidad": 3,
+    "unidad": "cubos de 15 L",
+    "precio": 15.95,
+    "origenPrecio": "Brico Depôt, dic. 2026",
+    "urlPrecio": "https://www.bricodepot.es/pintura-plastica-interior-blanca-mate-15l-8422466549350",
+    "precioPropio": false,
+    "detalle": "195 m² × 2 manos ÷ 10 m² por litro. Si usas varios colores, repártela.",
+    "fuente": {
+     "titulo": "Ficha de pintura mate AkzoNobel: 10 a 14 m² por litro y mano",
+     "url": "https://msp.images.akzonobel.com/prd/dh/eesbru/documents/j498_pinturas_techos_es_2023.pdf"
+    },
+    "id": "f6a9bd16-b098-412f-9bf9-528ca8daad27",
+    "comprado": false
+   },
+   {
+    "clave": "m:imprimacion",
+    "nombre": "Imprimación fijadora",
+    "gremio": "acabados",
+    "neto": 19.5,
+    "unidadNeta": "L",
+    "formato": "cubo",
+    "envase": 5,
+    "cantidad": 4,
+    "unidad": "cubos de 5 L",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: una mano con el mismo rendimiento que la pintura. En paredes ya pintadas y en buen estado puede no hacer falta.",
+    "fuente": null,
+    "id": "7ca2e16d-3027-4fd4-82d1-febfd1200472",
+    "comprado": false
+   },
+   {
+    "clave": "m:cinta-pintor",
+    "nombre": "Cinta de pintor",
+    "gremio": "acabados",
+    "neto": 92.4,
+    "unidadNeta": "m",
+    "formato": "rollo",
+    "envase": 45,
+    "cantidad": 3,
+    "unidad": "rollos de 45 m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: rodapiés y marcos.",
+    "fuente": null,
+    "id": "33f5c187-f177-4af4-a5fe-48ebf31aeb2b",
+    "comprado": false
+   },
+   {
+    "clave": "m:puertas",
+    "nombre": "Puerta de paso con marco y manilla",
+    "gremio": "acabados",
+    "neto": 5,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 5,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Las del plano que quedan al terminar. Si no cambias la de entrada, resta una.",
+    "fuente": null,
+    "id": "b1d06307-69b5-4ffe-ab12-8b1d4bb89280",
+    "comprado": false
+   },
+   {
+    "clave": "m:ventanas",
+    "nombre": "Ventana con doble acristalamiento",
+    "gremio": "acabados",
+    "neto": 5,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 5,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Las del plano. Se fabrican a medida: pide que las midan.",
+    "fuente": null,
+    "id": "9c062199-3063-4dd7-9040-dc0477a38848",
+    "comprado": false
+   },
+   {
+    "clave": "m:espuma",
+    "nombre": "Espuma de poliuretano",
+    "gremio": "acabados",
+    "neto": 4,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 4,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Supuesto: un bote cada tres puertas o ventanas.",
+    "fuente": null,
+    "id": "3b3403a4-b9ce-4f80-80e8-26030f586c35",
+    "comprado": false
+   },
+   {
+    "clave": "m:encimera",
+    "nombre": "Encimera",
+    "gremio": "acabados",
+    "neto": 3.8,
+    "unidadNeta": "m",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 4,
+    "unidad": "m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Suma de los muebles bajos y electrodomésticos dibujados. Pide medición antes de encargar.",
+    "fuente": null,
+    "id": "9373949f-cc4d-4be3-aec5-adbee8949b69",
+    "comprado": false
+   },
+   {
+    "clave": "m:muebles-cocina",
+    "nombre": "Muebles de cocina",
+    "gremio": "acabados",
+    "neto": 3.8,
+    "unidadNeta": "m",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 4,
+    "unidad": "m",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Suma de los muebles bajos y electrodomésticos dibujados. Pide medición antes de encargar.",
+    "fuente": null,
+    "id": "0884499c-2e52-4007-9679-9742842e3764",
+    "comprado": false
+   },
+   {
+    "clave": "m:grifo-cocina",
+    "nombre": "Grifo de fregadero",
+    "gremio": "acabados",
+    "neto": 1,
+    "unidadNeta": "ud",
+    "formato": "",
+    "envase": 1,
+    "cantidad": 1,
+    "unidad": "ud",
+    "precio": null,
+    "origenPrecio": "",
+    "urlPrecio": "",
+    "precioPropio": false,
+    "detalle": "Según el plano.",
+    "fuente": null,
+    "id": "90d7ac57-571d-4d61-b30b-b46fbc9a575e",
+    "comprado": false
+   }
+  ],
+  "gastos": [],
+  "imprevistosPct": 15,
+  "ivaPct": 21,
+  "inicioObra": "2027-01-11",
+  "fases": [
+   {
+    "id": "1758a734-a914-41c9-8f5f-7f719825f7d4",
+    "nombre": "Preparación y permisos",
+    "efecto": "ninguno"
+   },
+   {
+    "id": "6808031e-711d-44da-b727-40db425268f8",
+    "nombre": "Demolición",
+    "efecto": "demolicion"
+   },
+   {
+    "id": "5b2847b8-7c41-4c9e-a891-a2bfec913bbd",
+    "nombre": "Tabiques y albañilería",
+    "efecto": "tabiqueria"
+   },
+   {
+    "id": "e24e13f2-f2f3-465a-8cea-c459a19040cc",
+    "nombre": "Instalaciones",
+    "efecto": "instalaciones"
+   },
+   {
+    "id": "e0a717c4-1f6c-41f5-98d7-27ce707f60e7",
+    "nombre": "Revestimientos y acabados",
+    "efecto": "acabados"
+   },
+   {
+    "id": "0d4c474a-bcac-4b68-91fb-c16067a8a61a",
+    "nombre": "Montaje y remates",
+    "efecto": "equipamiento"
+   }
+  ],
+  "tareas": [
+   {
+    "id": "0d01a336-7fb3-491d-9d5b-7f0e404e5c01",
+    "faseId": "1758a734-a914-41c9-8f5f-7f719825f7d4",
+    "titulo": "Medir la vivienda y cerrar el plano",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 2,
+    "dependeDe": [],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "1a999a3e-946c-4748-aac6-ba71949f8eba",
+      "texto": "Medir cada estancia dos veces",
+      "hecho": false
+     },
+     {
+      "id": "a2cc5ba1-ebb0-4690-9184-683012ac9a8c",
+      "texto": "Localizar bajante, llave de agua y cuadro",
+      "hecho": false
+     },
+     {
+      "id": "b368e108-ca98-4b10-a174-eb80098e373d",
+      "texto": "Fotografiar todas las paredes",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "3059d47a-1a06-4f13-8ec7-0c3db6300d71",
+    "faseId": "1758a734-a914-41c9-8f5f-7f719825f7d4",
+    "titulo": "Tramitar permiso municipal y avisar a la comunidad",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 15,
+    "dependeDe": [
+     "0d01a336-7fb3-491d-9d5b-7f0e404e5c01"
+    ],
+    "desde": null,
+    "profesional": "Ayuntamiento o arquitecto técnico",
+    "pos": null,
+    "checklist": [
+     {
+      "id": "47a37909-52df-4a0d-a4d7-62f17a212cdc",
+      "texto": "Preguntar en el ayuntamiento qué trámite corresponde",
+      "hecho": false
+     },
+     {
+      "id": "da948c44-272f-4051-bea2-cbdc038852aa",
+      "texto": "Comunicarlo por escrito a la comunidad",
+      "hecho": false
+     },
+     {
+      "id": "0e153820-72d3-45e0-9643-20940ee42ac3",
+      "texto": "Consultar horarios de ruido",
+      "hecho": false
+     },
+     {
+      "id": "b0bcaabd-2b41-49b2-993b-8763a2903c96",
+      "texto": "Revisar si el seguro cubre la obra",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "fa8b1a82-143b-44f8-b95a-4242e8f2698d",
+    "faseId": "1758a734-a914-41c9-8f5f-7f719825f7d4",
+    "titulo": "Confirmar qué paredes no son estructurales",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 3,
+    "dependeDe": [
+     "0d01a336-7fb3-491d-9d5b-7f0e404e5c01"
+    ],
+    "desde": null,
+    "profesional": "Arquitecto o aparejador",
+    "pos": null,
+    "checklist": [
+     {
+      "id": "d78a51f9-6b98-4595-8be0-7a877193964c",
+      "texto": "Pedir planos del edificio",
+      "hecho": false
+     },
+     {
+      "id": "89264bab-62da-4cd2-8488-b474257260b4",
+      "texto": "Visita del técnico",
+      "hecho": false
+     },
+     {
+      "id": "188dfbcb-a404-4532-8fab-713905d3a95c",
+      "texto": "Guardar su confirmación por escrito",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "e7a4c16c-d9ac-46e8-8411-437b9470bf40",
+    "faseId": "1758a734-a914-41c9-8f5f-7f719825f7d4",
+    "titulo": "Descartar amianto antes de romper",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 3,
+    "dependeDe": [
+     "0d01a336-7fb3-491d-9d5b-7f0e404e5c01"
+    ],
+    "desde": null,
+    "profesional": "Empresa inscrita en el RERA",
+    "pos": null,
+    "checklist": [
+     {
+      "id": "132c065d-1c37-4d49-84ca-aebd1b3f8b21",
+      "texto": "Revisar bajantes, conductos y falsos techos",
+      "hecho": false
+     },
+     {
+      "id": "35aa650f-0013-4aad-88fd-7e01df216cbb",
+      "texto": "Si hay dudas, no tocar y encargar un análisis",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "3e8f9a48-b165-4249-9877-920560f7a4ac",
+    "faseId": "6808031e-711d-44da-b727-40db425268f8",
+    "titulo": "Cortar agua, luz y gas en la zona",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 1,
+    "dependeDe": [
+     "3059d47a-1a06-4f13-8ec7-0c3db6300d71"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "fe590657-a382-4fdd-ae39-59e46ba625ec",
+      "texto": "Cerrar y comprobar la llave de agua",
+      "hecho": false
+     },
+     {
+      "id": "09aacaa2-8902-4293-914d-d81065328431",
+      "texto": "Bajar el general y comprobar ausencia de tensión",
+      "hecho": false
+     },
+     {
+      "id": "5d919425-428a-4ec1-a032-f768118f7f52",
+      "texto": "No manipular el gas: avisar a la empresa instaladora",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "eac17642-197a-4c91-8634-379abb7f853b",
+    "faseId": "6808031e-711d-44da-b727-40db425268f8",
+    "titulo": "Demoler tabiques no estructurales",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 2,
+    "dependeDe": [
+     "3e8f9a48-b165-4249-9877-920560f7a4ac",
+     "fa8b1a82-143b-44f8-b95a-4242e8f2698d",
+     "e7a4c16c-d9ac-46e8-8411-437b9470bf40"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "f0b55da8-1729-49ae-9baf-88843a262447",
+      "texto": "Gafas, mascarilla, guantes y casco",
+      "hecho": false
+     },
+     {
+      "id": "490fddf8-c713-4133-8c97-9e5685899844",
+      "texto": "Comprobar que no hay cables ni tubos dentro",
+      "hecho": false
+     },
+     {
+      "id": "14f1a633-ada1-4d94-a2d5-4fc7f84cc7a0",
+      "texto": "Demoler de arriba abajo",
+      "hecho": false
+     },
+     {
+      "id": "c0ea0817-dad2-4d9c-8bc0-c145f56155a0",
+      "texto": "No acumular escombros en un punto",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "20aa4531-10f3-4b2e-b626-0d6ae4b41c03",
+    "faseId": "6808031e-711d-44da-b727-40db425268f8",
+    "titulo": "Retirar sanitarios, alicatado y suelo del baño",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 3,
+    "dependeDe": [
+     "3e8f9a48-b165-4249-9877-920560f7a4ac",
+     "e7a4c16c-d9ac-46e8-8411-437b9470bf40"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "5d15ff7e-e2b7-4d3c-a49b-7c0c2d892f0c",
+      "texto": "Desmontar sanitarios",
+      "hecho": false
+     },
+     {
+      "id": "a270d5d2-cf16-42f2-a22a-d03f9d09cc40",
+      "texto": "Tapar los desagües",
+      "hecho": false
+     },
+     {
+      "id": "19e478d0-9c5d-40ae-b223-17ea69669e39",
+      "texto": "Picar alicatado",
+      "hecho": false
+     },
+     {
+      "id": "e9e5d4cd-d847-4c95-9a32-8420cf69d825",
+      "texto": "Retirar escombros al contenedor",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "e160400d-7f1f-4080-bee2-03bdaf9f2009",
+    "faseId": "e24e13f2-f2f3-465a-8cea-c459a19040cc",
+    "titulo": "Marcar y abrir rozas",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 2,
+    "dependeDe": [
+     "eac17642-197a-4c91-8634-379abb7f853b",
+     "20aa4531-10f3-4b2e-b626-0d6ae4b41c03"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "751d322d-7aee-4a55-832e-8a274c2d988d",
+      "texto": "Marcar recorridos según el plano",
+      "hecho": false
+     },
+     {
+      "id": "241dddce-2286-4974-ad8b-ef686dccefea",
+      "texto": "Confirmar el trazado con el instalador",
+      "hecho": false
+     },
+     {
+      "id": "9592c197-648d-4bf2-af32-4f8cc9a896d5",
+      "texto": "Abrir rozas sin tocar muros de carga",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "6fe956aa-769f-4409-805f-f6a943e60695",
+    "faseId": "e24e13f2-f2f3-465a-8cea-c459a19040cc",
+    "titulo": "Instalar agua y desagües",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 4,
+    "dependeDe": [
+     "e160400d-7f1f-4080-bee2-03bdaf9f2009"
+    ],
+    "desde": null,
+    "profesional": "Fontanero, al menos para la revisión",
+    "pos": null,
+    "checklist": [
+     {
+      "id": "c95d10e6-28ff-4bb9-a479-56b2d2823138",
+      "texto": "Colocar desagües con su pendiente",
+      "hecho": false
+     },
+     {
+      "id": "872b8260-d005-45c2-ab06-8523033b50d8",
+      "texto": "Tender agua fría y caliente",
+      "hecho": false
+     },
+     {
+      "id": "2766d657-b1fa-414c-b2f4-7202c7278778",
+      "texto": "Prueba de presión",
+      "hecho": false
+     },
+     {
+      "id": "a3f200e6-349a-4b9d-a34d-e753cddd8ade",
+      "texto": "Fotografiar antes de tapar",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "1c47fe10-1bee-4ab9-a935-de5621a8ea5b",
+    "faseId": "e24e13f2-f2f3-465a-8cea-c459a19040cc",
+    "titulo": "Instalar circuitos y cuadro",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 4,
+    "dependeDe": [
+     "e160400d-7f1f-4080-bee2-03bdaf9f2009"
+    ],
+    "desde": null,
+    "profesional": "Empresa instaladora habilitada",
+    "pos": null,
+    "checklist": [
+     {
+      "id": "b4c8cbee-111e-4e0e-9cc3-bd9dc1e135bc",
+      "texto": "Colocar tubos y cajas",
+      "hecho": false
+     },
+     {
+      "id": "acaf0df8-a160-4809-b7ef-46d7e6a70b04",
+      "texto": "Cableado por el instalador o bajo su dirección",
+      "hecho": false
+     },
+     {
+      "id": "e2ecbbb0-dda9-4243-850b-2704a2b33297",
+      "texto": "Montar el cuadro",
+      "hecho": false
+     },
+     {
+      "id": "57161a8a-6c02-4896-aa00-0993fde1c029",
+      "texto": "Mediciones y certificado",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "ac577695-8743-4594-a2fa-7ea702737656",
+    "faseId": "5b2847b8-7c41-4c9e-a891-a2bfec913bbd",
+    "titulo": "Tapar rozas y regularizar paredes",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 2,
+    "dependeDe": [
+     "6fe956aa-769f-4409-805f-f6a943e60695",
+     "1c47fe10-1bee-4ab9-a935-de5621a8ea5b"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "34bb5158-49ca-4481-b3d7-468c74a32581",
+      "texto": "Comprobar que hay fotos de todo",
+      "hecho": false
+     },
+     {
+      "id": "858aca41-b615-4d69-b190-9da3e67d92c5",
+      "texto": "Tapar rozas",
+      "hecho": false
+     },
+     {
+      "id": "2f5a9ad9-84c9-4ca8-b034-3f1c95ae2116",
+      "texto": "Dejar secar",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "207e1ffe-5410-4791-a77e-de53dad4d9ca",
+    "faseId": "e0a717c4-1f6c-41f5-98d7-27ce707f60e7",
+    "titulo": "Impermeabilizar y alicatar el baño",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 6,
+    "dependeDe": [
+     "ac577695-8743-4594-a2fa-7ea702737656",
+     "20aa4531-10f3-4b2e-b626-0d6ae4b41c03"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "76449cf7-2720-4905-a6e1-c3d863bdb719",
+      "texto": "Impermeabilizar suelo y ducha",
+      "hecho": false
+     },
+     {
+      "id": "55fb60b4-52c5-4fce-a684-3b6ccfc3b5db",
+      "texto": "Prueba de estanqueidad",
+      "hecho": false
+     },
+     {
+      "id": "b9265fd0-5df1-46ab-b56b-7449920da087",
+      "texto": "Alicatar paredes",
+      "hecho": false
+     },
+     {
+      "id": "53571fd5-3f1e-47e0-978d-cfcd1870ab35",
+      "texto": "Solar con pendiente a desagüe",
+      "hecho": false
+     },
+     {
+      "id": "43d0b403-d6e2-4fe1-bb3f-ea0b3ac624d0",
+      "texto": "Rejuntar",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "894b41d5-8817-4027-88e5-acfc4d52b7e8",
+    "faseId": "e0a717c4-1f6c-41f5-98d7-27ce707f60e7",
+    "titulo": "Pintar techos y paredes",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 4,
+    "dependeDe": [
+     "ac577695-8743-4594-a2fa-7ea702737656",
+     "207e1ffe-5410-4791-a77e-de53dad4d9ca"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "59dd8d84-f125-4c83-9707-3ecacc0c974f",
+      "texto": "Reparar y lijar",
+      "hecho": false
+     },
+     {
+      "id": "40b8f145-9748-434d-bb38-e40c3f0a2627",
+      "texto": "Imprimación",
+      "hecho": false
+     },
+     {
+      "id": "798d16d1-b24f-43c2-9217-ed4ab419c000",
+      "texto": "Primera mano",
+      "hecho": false
+     },
+     {
+      "id": "aefab844-8b11-4cad-9eee-29e643d003bd",
+      "texto": "Segunda mano",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "e825d6ad-877d-4f5b-a96f-2be012f4dc62",
+    "faseId": "e0a717c4-1f6c-41f5-98d7-27ce707f60e7",
+    "titulo": "Colocar el suelo",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 4,
+    "dependeDe": [
+     "894b41d5-8817-4027-88e5-acfc4d52b7e8",
+     "ac577695-8743-4594-a2fa-7ea702737656"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "e51a2fdb-52e6-4478-ac82-e36f7fed9653",
+      "texto": "Comprobar nivel y humedad",
+      "hecho": false
+     },
+     {
+      "id": "96652b10-30f8-405b-9433-ee781bcf45b4",
+      "texto": "Aclimatar el material",
+      "hecho": false
+     },
+     {
+      "id": "700c3ccc-3d2f-4117-90c4-d591fca3c397",
+      "texto": "Colocar dejando junta perimetral",
+      "hecho": false
+     },
+     {
+      "id": "476daf50-1614-466b-845e-e07a6cb3f534",
+      "texto": "Rodapiés",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "41b9d187-38aa-440a-8234-bd7448708a71",
+    "faseId": "0d4c474a-bcac-4b68-91fb-c16067a8a61a",
+    "titulo": "Montar puertas y ventanas",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 3,
+    "dependeDe": [
+     "e825d6ad-877d-4f5b-a96f-2be012f4dc62"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "fdcfb3a7-880d-459d-8d3d-ac61fe3da772",
+      "texto": "Comprobar medidas",
+      "hecho": false
+     },
+     {
+      "id": "b0dc13e9-59b3-4b9f-952f-43a63a15e334",
+      "texto": "Montar",
+      "hecho": false
+     },
+     {
+      "id": "92c3ddc1-f656-4a80-83e2-1d55a58bb84d",
+      "texto": "Sellar",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "d55100b9-1be8-4e95-9b3a-9349ae5b1529",
+    "faseId": "0d4c474a-bcac-4b68-91fb-c16067a8a61a",
+    "titulo": "Montar la cocina",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 4,
+    "dependeDe": [
+     "e825d6ad-877d-4f5b-a96f-2be012f4dc62",
+     "894b41d5-8817-4027-88e5-acfc4d52b7e8"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "4b57b67f-6f51-445d-ad49-6b4ba5d80663",
+      "texto": "Nivelar muebles",
+      "hecho": false
+     },
+     {
+      "id": "8e508918-77c0-46ae-a699-9ad1c50573d4",
+      "texto": "Medir y montar la encimera",
+      "hecho": false
+     },
+     {
+      "id": "23bb60b9-ee58-486e-b1f3-1d7f74b867a5",
+      "texto": "Conectar fregadero y electrodomésticos",
+      "hecho": false
+     },
+     {
+      "id": "cad22d21-9998-4dd8-aa32-09456a0ac1cc",
+      "texto": "Gas: solo empresa habilitada",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "9c67f626-7baf-430d-8bb0-5127c094345e",
+    "faseId": "0d4c474a-bcac-4b68-91fb-c16067a8a61a",
+    "titulo": "Montar sanitarios y grifería",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 2,
+    "dependeDe": [
+     "207e1ffe-5410-4791-a77e-de53dad4d9ca",
+     "894b41d5-8817-4027-88e5-acfc4d52b7e8"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "3a2f1c92-b5d1-478b-b65c-98117dedf95a",
+      "texto": "Colocar inodoro y lavabo",
+      "hecho": false
+     },
+     {
+      "id": "c84327bc-917c-445d-9ce5-368bc4c600c4",
+      "texto": "Montar mampara",
+      "hecho": false
+     },
+     {
+      "id": "73fc6afc-3696-4f5c-b3a7-5731149c7d46",
+      "texto": "Comprobar fugas durante 24 horas",
+      "hecho": false
+     }
+    ]
+   },
+   {
+    "id": "3cd24153-4c69-4cb7-9dff-60b787b05423",
+    "faseId": "0d4c474a-bcac-4b68-91fb-c16067a8a61a",
+    "titulo": "Repaso final y limpieza",
+    "notas": "",
+    "estado": "pendiente",
+    "dias": 2,
+    "dependeDe": [
+     "41b9d187-38aa-440a-8234-bd7448708a71",
+     "d55100b9-1be8-4e95-9b3a-9349ae5b1529",
+     "9c67f626-7baf-430d-8bb0-5127c094345e",
+     "e825d6ad-877d-4f5b-a96f-2be012f4dc62"
+    ],
+    "desde": null,
+    "profesional": null,
+    "pos": null,
+    "checklist": [
+     {
+      "id": "5fde7b24-c608-44fe-b557-b6d0468febe0",
+      "texto": "Probar todos los enchufes y luces",
+      "hecho": false
+     },
+     {
+      "id": "eb504c9e-9648-41f5-8396-294bf741386c",
+      "texto": "Probar todos los desagües",
+      "hecho": false
+     },
+     {
+      "id": "a66a4cc5-ddeb-42c1-aec3-f47bb69d0612",
+      "texto": "Lista de remates",
+      "hecho": false
+     },
+     {
+      "id": "4cde345b-4a64-4b33-a6d4-2bf73780111d",
+      "texto": "Archivar certificados y facturas",
+      "hecho": false
+     }
+    ]
+   }
+  ],
+  "fotos": [],
+  "comprobaciones": {}
+ },
+ "documentos": [],
+ "mensajes": [],
+ "archivos": []
+}

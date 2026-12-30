@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android no permite acotar por rango de IP. La app solo usa http:// con direcciones de la red local
+     (ver esLocal en src/ia/proveedor.ts) para hablar con Ollama; el resto exige https://. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

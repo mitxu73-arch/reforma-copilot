@@ -1,0 +1,16 @@
+node_modules/
+dist/
+public/pdfjs/
+test-results/
+playwright-report/
+.env*
+*.local
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/public/
+*.apk
+*.keystore
+*.jks
+dist-claude
