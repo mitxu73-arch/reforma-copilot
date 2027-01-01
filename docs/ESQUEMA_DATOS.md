@@ -24,7 +24,7 @@ Unidades: metros en el plano, milímetros en tubos, mm² en cables, euros **sin 
 | `paredes` | Extremos, grosor, altura, `tipo` (desconocida, tabique, carga), `estado` (existente, nuevo, demoler) |
 | `huecos` | Puerta o ventana, pared, posición de 0 a 1, medidas |
 | `estancias` | Polígono, tipo, suelo y color de antes y después |
-| `electricos`, `circuitos` | Puntos con altura y circuito; sección, automático y longitud |
+| `electricos`, `circuitos` | Puntos con altura, circuito y modelo elegido (`equipo`); sección, automático y longitud |
 | `tuberias` | Red, recorrido, material, diámetro, pendiente, altura |
 | `muebles` | Muebles, aparatos, bajante y llave de paso. `color` es opcional: sin él manda el estilo. `precio` y `tengo` son opcionales y los pone el usuario. También opcionales: `modelo` (ver `src/dominio/modelos.ts`), `partes` (color por parte), `acabados` (material por parte) y `z` (altura desde el suelo). Una versión anterior los ignora y dibuja el modelo de siempre |
 | `disenos` | Hasta 6 diseños guardados: muebles, suelos, colores y una miniatura. Opcional; versiones anteriores lo ignoran |

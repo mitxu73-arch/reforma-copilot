@@ -1,4 +1,4 @@
-import { Armchair, CalendarCheck, Droplets, FileText, FolderOpen, Home, LoaderCircle, Menu, MessageCircleQuestion, Moon, PencilRuler, Redo2, ScanLine, Settings, Sun, Undo2, Wallet, X, Zap } from 'lucide-react';
+import { Armchair, CalendarCheck, Droplets, FileText, FolderOpen, Home, LoaderCircle, Menu, MessageCircleQuestion, Moon, PencilRuler, Redo2, ScanLine, Settings, Sun, Undo2, Wallet, X, Waypoints, Zap } from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { EN_CLAUDE } from './claude/plataforma';
@@ -17,6 +17,7 @@ const Electricidad = lazy(() => import('./ui/vistas/Electricidad'));
 const Fontaneria = lazy(() => import('./ui/vistas/Fontaneria'));
 const Presupuesto = lazy(() => import('./ui/vistas/Presupuesto'));
 const RayosX = lazy(() => import('./ui/vistas/RayosX'));
+const Instalaciones = lazy(() => import('./ui/plano/Instalaciones'));
 const Obra = lazy(() => import('./ui/vistas/Obra'));
 const Documentos = lazy(() => import('./ui/vistas/Documentos'));
 const Ajustes = lazy(() => import('./ui/vistas/Ajustes'));
@@ -24,7 +25,7 @@ const Ajustes = lazy(() => import('./ui/vistas/Ajustes'));
 const VISTAS = [
   { id: 'resumen', nombre: 'Resumen', icono: Home, C: Resumen }, { id: 'plano', nombre: 'Plano', icono: PencilRuler, C: Plano }, { id: '3d', nombre: 'Diseño', icono: Armchair, C: Vista3D },
   { id: 'electricidad', nombre: 'Electricidad', icono: Zap, C: Electricidad }, { id: 'fontaneria', nombre: 'Fontanería', icono: Droplets, C: Fontaneria },
-  { id: 'rayosx', nombre: 'Rayos X', icono: ScanLine, C: RayosX }, { id: 'presupuesto', nombre: 'Presupuesto', icono: Wallet, C: Presupuesto }, { id: 'obra', nombre: 'Obra', icono: CalendarCheck, C: Obra },
+  { id: 'instalaciones', nombre: 'Instalaciones', icono: Waypoints, C: Instalaciones }, { id: 'rayosx', nombre: 'Rayos X', icono: ScanLine, C: RayosX }, { id: 'presupuesto', nombre: 'Presupuesto', icono: Wallet, C: Presupuesto }, { id: 'obra', nombre: 'Obra', icono: CalendarCheck, C: Obra },
   { id: 'documentos', nombre: 'Documentos', icono: FileText, C: Documentos }, { id: 'ajustes', nombre: 'Ajustes', icono: Settings, C: Ajustes },
 ] as const;
 const MOVIL = ['resumen', 'plano', '3d', 'obra'];
@@ -92,7 +93,7 @@ export function App() {
         <button className="btn marca" aria-expanded={s.panelIA} aria-label="Preguntar al copiloto" title="Copiloto (Ctrl+I)" onClick={() => s.abrirIA(!s.panelIA)}><MessageCircleQuestion size={20} aria-hidden /><span className="soloancho">Preguntar</span></button>
       </header>
       <nav className="nav" aria-label="Secciones">{VISTAS.map((v) => enlace(v))}<span className="crece" /><button className="btn plano" style={{ justifyContent: 'flex-start' }} onClick={() => void s.cerrar()}><FolderOpen size={20} aria-hidden /> Mis proyectos</button></nav>
-      <main id="vista" tabIndex={-1} className={`vista ${['plano', '3d'].includes(actual.id) ? 'llena' : ''}`}>
+      <main id="vista" tabIndex={-1} className={`vista ${['plano', '3d', 'instalaciones'].includes(actual.id) ? 'llena' : ''}`}>
         {EN_CLAUDE && <AvisoNube />}
         {(s.guardado === 'error' || s.guardado === 'conflicto') && <Atasco />}
         <Barrera key={actual.id}><Suspense fallback={<div className="pagina"><p className="fila"><LoaderCircle className="gira" aria-hidden /> Cargando…</p></div>}><Vista /></Suspense></Barrera>

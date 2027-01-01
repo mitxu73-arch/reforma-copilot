@@ -47,6 +47,16 @@ La lista de muebles usa la horquilla que publica [RealAdvisor](https://realadvis
 
 La realidad aumentada en directo (WebXR) necesita acceso a la cámara y al seguimiento del móvil, y no se puede contar con ello dentro de Claude ni en el navegador interno de Android. En su lugar se coloca el mueble sobre una foto: se supone un objetivo de 26 mm, y el usuario ajusta la inclinación y la altura con una cuadrícula de 1 m. El tamaño es aproximado y la app lo dice. La foto no sale del dispositivo ni se guarda en el proyecto.
 
+## Esquema de instalaciones
+
+`src/dominio/esquema.ts` convierte el plano en una red de piezas (E1, E2… y F1, F2…) unidas por tramos. De ahí salen la pantalla «Instalaciones», los metros de la lista de materiales, el cable de la vista 3D, las bajadas de Rayos X y la caída de tensión: así todas cuentan lo mismo.
+
+- **Cajas:** si no están en el plano se suponen, sobre un interruptor y a 30 cm del techo, y se marcan como supuestas. Con más de nueve puntos la habitación lleva varias. Es un criterio propio, no una norma.
+- **Cables:** tres por circuito y por punto; dos a un interruptor y tres a un conmutador. Cada circuito va en su tubo. La cocina va directa desde el cuadro.
+- **Agua:** los tubos que comparten camino se unen hasta que se separan en una te. El tramo común se calcula con los caudales de los aparatos a los que sirve.
+- **Modelos:** la app no sabe qué enchufe o grifo tienes. Los escribe el usuario (`equipo`); mientras tanto dice «sin elegir».
+- Los números se recalculan al añadir o quitar piezas.
+
 ## Rayos X
 
 Dibuja lo que hay en el plano, no lo que hay dentro de la pared, y la pantalla lo dice siempre. Los cables suben en vertical hasta el techo y rodean puertas y ventanas: es un recorrido propuesto. Al tocar un punto se avisa si hay algo a menos de 15 cm, pero nunca se dice que se pueda taladrar: siempre se pide un detector y cortar la luz. Los desagües no aparecen porque el plano los lleva por el suelo. La foto de la pared no sale del dispositivo ni se guarda en el proyecto.

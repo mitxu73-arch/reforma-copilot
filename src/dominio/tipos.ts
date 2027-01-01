@@ -62,6 +62,7 @@ export const esquemaElectrico = z.object({
   /** Altura desde el suelo terminado. */
   altura: positivo.max(10),
   circuito: z.enum(CIRCUITOS).nullable().default(null),
+  /** Modelo elegido por el usuario. */ equipo: z.string().max(120).optional(),
 });
 export type Electrico = z.infer<typeof esquemaElectrico>;
 
@@ -99,6 +100,7 @@ export const esquemaMueble = z.object({
   /** Otro modelo del mismo mueble (ver MODELOS). */ modelo: z.string().max(30).optional(),
   /** Color y acabado de las partes que no son la principal. */ partes: z.record(z.string(), z.string().max(20)).optional(), acabados: z.record(z.string(), z.string().max(20)).optional(),
   /** Altura desde el suelo, si no es la habitual. */ z: z.number().optional(),
+  /** Grifo o aparato elegido por el usuario, para la instalación. */ equipo: z.string().max(120).optional(),
   /** Ya lo tiene: no suma en la lista de la compra. */ tengo: z.boolean().optional(),
 });
 export type Mueble = z.infer<typeof esquemaMueble>;

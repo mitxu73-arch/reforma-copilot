@@ -1,3 +1,4 @@
+import { Waypoints } from 'lucide-react';
 import { useState } from 'react';
 import { useAlmacen } from '../../datos/almacen';
 import { materialesObra } from '../../dominio/materiales';
@@ -12,6 +13,7 @@ export default function Fontaneria() {
   return (
     <div className="pagina">
       <h1>Fontanería</h1>
+      <p><a className="btn pri" href="#/instalaciones/agua"><Waypoints size={20} aria-hidden /> Ver por dónde van los tubos</a></p>
       <Pestanas etiqueta="Fontanería" valor={t} onCambio={setT} opciones={[['revision', 'Revisión'], ['agua', 'Calcular agua'], ['desague', 'Calcular desagüe'], ['materiales', 'Materiales'], ['seguridad', 'Seguridad']]} />
       {t === 'revision' ? (p.tuberias.length || p.muebles.length ? <ListaAvisos avisos={revisarFontaneria(p)} vacio="Las comprobaciones automáticas no encuentran problemas. Pide a un fontanero que revise el trazado antes de tapar." onIr={(e) => { seleccionar(e); irA('plano'); }} /> : <div className="vacio"><p>Sitúa los aparatos y dibuja las tuberías en el plano para revisar el trazado.</p><a className="btn pri" href="#/plano">Ir al plano</a></div>)
         : t === 'agua' ? <Agua /> : t === 'desague' ? <Desague /> : t === 'materiales' ? <TablaMateriales lista={materialesObra(p).filter((m) => m.gremio === 'fontaneria')} vacio="Dibuja tuberías en el plano para calcular los materiales." /> : <Comprobaciones lista={COMPROBACIONES_AGUA} />}

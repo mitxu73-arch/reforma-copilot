@@ -1,3 +1,4 @@
+import { Waypoints } from 'lucide-react';
 import { useState } from 'react';
 import { useAlmacen } from '../../datos/almacen';
 import { materialesObra, type LineaMaterial } from '../../dominio/materiales';
@@ -14,6 +15,7 @@ export default function Electricidad() {
     <div className="pagina">
       <h1>Electricidad</h1>
       <Nota tipo="aviso"><strong>La instalación debe ejecutarla y certificarla una empresa habilitada.</strong> Usa esta pantalla para entenderla, planificarla y hablar con tu instalador.</Nota>
+      <p><a className="btn pri" href="#/instalaciones/luz"><Waypoints size={20} aria-hidden /> Ver por dónde van los cables</a></p>
       <Pestanas etiqueta="Electricidad" valor={t} onCambio={setT} opciones={[['circuitos', 'Circuitos'], ['calculo', 'Calcular un cable'], ['materiales', 'Materiales'], ['seguridad', 'Seguridad']]} />
       {t === 'circuitos' ? <Circuitos /> : t === 'calculo' ? <Calculadora /> : t === 'materiales' ? <Materiales /> : <Comprobaciones lista={COMPROBACIONES_ELECTRICAS} />}
       <NotaLegal />

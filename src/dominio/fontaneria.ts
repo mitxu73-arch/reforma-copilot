@@ -56,10 +56,13 @@ export function calcularDesague(tipos: string[], pendiente: number, largo: numbe
 
 const esAparato = (m: Mueble) => m.tipo in APARATOS;
 const esPunto = (m: Mueble) => esAparato(m) || m.tipo === 'bajante' || m.tipo === 'llave' || m.tipo === 'termo';
+const sirveA = (m: Mueble, red: Red) => (esAparato(m) ? !!APARATOS[m.tipo][red] : red === 'desague' ? m.tipo === 'bajante' : m.tipo === 'llave' || m.tipo === 'termo');
+/** A qué puede llegar el extremo de un tubo de esa red, de más cerca a más lejos. */
+export const enExtremo = (q: Punto, red: Red, p: Proyecto): Mueble[] =>
+  p.muebles.filter((m) => esPunto(m) && sirveA(m, red)).map((m) => ({ m, d: distPoligono(q, rectangulo(m)), c: dist(q, m) })).filter((x) => x.d <= CONEXION_M).sort((a, b) => a.d - b.d || a.c - b.c).map((x) => x.m);
 /** Aparatos a los que llega una tubería. Cada extremo conecta solo con el elemento más cercano. */
 export const conectados = (t: Tuberia, p: Proyecto): Mueble[] => {
-  const candidatos = p.muebles.filter(esPunto);
-  const cercano = (q: Punto) => candidatos.map((m) => ({ m, d: distPoligono(q, rectangulo(m)), c: dist(q, m) })).filter((x) => x.d <= CONEXION_M).sort((a, b) => a.d - b.d || a.c - b.c)[0]?.m;
+  const cercano = (q: Punto) => p.muebles.filter(esPunto).map((m) => ({ m, d: distPoligono(q, rectangulo(m)), c: dist(q, m) })).filter((x) => x.d <= CONEXION_M).sort((a, b) => a.d - b.d || a.c - b.c)[0]?.m;
   return [...new Set([cercano(t.puntos[0]), cercano(t.puntos[t.puntos.length - 1])])].filter((m): m is Mueble => !!m && esAparato(m));
 };
 

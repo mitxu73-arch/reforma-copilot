@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { alturaDe, COLOR_RED } from '../../dominio/catalogo';
 import { encajarMueble } from '../../dominio/diseno';
-import { cadena } from '../../dominio/electricidad';
+import { esquemaDe, type P3 } from '../../dominio/esquema';
 import type { Estilo } from '../../dominio/estilos';
 import { dist, estanciaEn, ladoPuerta, proyectar, trocearPared } from '../../dominio/geometria';
 import { DATOS_CIRCUITO } from '../../dominio/normativa';
@@ -218,16 +218,16 @@ function Cable({ tramos, color }: { tramos: [THREE.Vector3, THREE.Vector3][]; co
 export const Tuberias = ({ p }: { p: Proyecto }) => <>{p.tuberias.flatMap((t) => { const V = (q: Punto, y = t.altura) => new THREE.Vector3(q.x, y, q.y), r = Math.max(t.diametro / 2000, 0.012), c = COLOR_RED[t.red], alto = t.altura > 1.5, u = t.puntos[t.puntos.length - 1]; return [...t.puntos.slice(1).map((b, i) => <Tubo key={`${t.id}${i}`} a={V(t.puntos[i])} b={V(b)} r={r} color={c} />), ...(alto ? [t.puntos[0], u].map((q, i) => <Tubo key={`${t.id}v${i}`} a={V(q)} b={V(q, 0.55)} r={r} color={c} />) : [])]; })}</>;
 
 export function Electricidad({ p, canales, corte }: { p: Proyecto; /** Enseña los cables y agranda los mecanismos. */ canales: boolean; corte: number }) {
-  const h = p.vivienda.alturaTecho - 0.03, blanco = material('lacado', '#fdfdfb');
+  const blanco = material('lacado', '#fdfdfb'), red = useMemo(() => (canales ? esquemaDe(p, 'E') : null), [p, canales]);
   return <>
     {p.electricos.filter((e) => e.tipo !== 'luz' && (canales || e.altura < corte)).map((e) => {
       const w = p.paredes.map((x) => ({ x, r: proyectar(e, x.a, x.b) })).sort((a, b) => a.r.d - b.r.d)[0], g = w ? Math.atan2(e.x - w.r.punto.x, e.y - w.r.punto.y) : 0, d = w && w.r.d < 0.4 ? w.r.d - w.x.grosor / 2 - 0.006 : 0, t: [number, number, number] = e.tipo === 'cuadro' ? [0.36, 0.28, 0.06] : canales ? [0.11, 0.11, 0.03] : [0.082, 0.082, 0.012];
       return <group key={e.id} position={[e.x - Math.sin(g) * d, e.altura, e.y - Math.cos(g) * d]} rotation={[0, g, 0]}><mesh material={canales && e.circuito ? material('mate', DATOS_CIRCUITO[e.circuito].color) : blanco}><boxGeometry args={t} /></mesh>{!canales && e.tipo === 'enchufe' && <mesh position={[0, 0, 0.0065]} rotation={[Math.PI / 2, 0, 0]} material={material('mate', '#dcdcd8')}><cylinderGeometry args={[0.02, 0.02, 0.002, 20]} /></mesh>}</group>;
     })}
-    {canales && CIRCUITOS.map((c, i) => {
-      const y = h - i * 0.035, V = (x: number, a: number, z: number) => new THREE.Vector3(x, a, z);
-      const tramos = cadena(p, c).flatMap((e, j, l): [THREE.Vector3, THREE.Vector3][] => { const o = l[j - 1]; return [[V(e.x, e.altura, e.y), V(e.x, y, e.y)], ...(o ? [[V(o.x, y, o.y), V(e.x, y, o.y)], [V(e.x, y, o.y), V(e.x, y, e.y)]] as [THREE.Vector3, THREE.Vector3][] : [])]; });
-      return tramos.length > 1 && <Cable key={c} tramos={tramos} color={DATOS_CIRCUITO[c].color} />;
+    {red?.piezas.filter((q) => q.clase === 'caja' && q.supuesta).map((q) => <mesh key={q.id} position={[q.pos.x, q.pos.z, q.pos.y]} material={blanco}><boxGeometry args={[0.13, 0.13, 0.13]} /></mesh>)}
+    {red && CIRCUITOS.map((c) => {
+      const V = (q: P3) => new THREE.Vector3(q.x, q.z, q.y), tramos = red.tramos.flatMap((t) => (t.conductos ?? []).filter((k) => k.circuito === c).flatMap((k) => k.puntos.slice(1).map((b, i): [THREE.Vector3, THREE.Vector3] => [V(k.puntos[i]), V(b)])));
+      return tramos.length > 0 && <Cable key={c} tramos={tramos} color={DATOS_CIRCUITO[c].color} />;
     })}
   </>;
 }

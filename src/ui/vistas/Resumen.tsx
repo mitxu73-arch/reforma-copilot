@@ -1,5 +1,5 @@
 /** Estado general: qué toca ahora, avisos y dinero. */
-import { Armchair, ArrowRight, Check, HardHat, MessageCircleQuestion, PencilRuler, ScanLine, Wallet } from 'lucide-react';
+import { Armchair, ArrowRight, Check, HardHat, MessageCircleQuestion, PencilRuler, ScanLine, Wallet, Waypoints } from 'lucide-react';
 import { useAlmacen } from '../../datos/almacen';
 import { revisarElectricidad } from '../../dominio/electricidad';
 import { revisarFontaneria } from '../../dominio/fontaneria';
@@ -33,6 +33,7 @@ export function Resumen() {
         <a href="#/plano"><PencilRuler size={26} aria-hidden /><strong>Ver el plano</strong><span className="peq tenue">Paredes, enchufes y tuberías</span></a>
         <button onClick={() => (p.partidas.length ? irA('presupuesto') : calcular())}><Wallet size={26} aria-hidden /><strong>Saber cuánto cuesta</strong><span className="peq tenue">Obra, muebles y materiales</span></button>
         <a href="#/obra"><HardHat size={26} aria-hidden /><strong>Qué toca hoy</strong><span className="peq tenue">La obra paso a paso</span></a>
+        <a href="#/instalaciones"><Waypoints size={26} aria-hidden /><strong>Ver cables y tuberías</strong><span className="peq tenue">Sin muebles, con códigos y distancias</span></a>
         <a href="#/rayosx"><ScanLine size={26} aria-hidden /><strong>Rayos X de una pared</strong><span className="peq tenue">Cables y tubos, antes de taladrar</span></a>
         <button onClick={() => useAlmacen.getState().abrirIA(true)}><MessageCircleQuestion size={26} aria-hidden /><strong>Pedírselo al copiloto</strong><span className="peq tenue">Haz cambios con palabras</span></button>
       </div></section>

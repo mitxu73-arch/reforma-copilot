@@ -177,6 +177,15 @@ test('pedir precio: mensaje, comparar y elegir', async ({ page }) => {
   await guardado(page); expect((await leerProyecto(page)).ofertas.find((o: any) => o.elegida).empresa).toBe('Luz Dos');
 });
 
+test('instalaciones: códigos, fichas, medidas y modelo elegido', async ({ page }) => {
+  await crear(page, true); await ir(page, 'instalaciones/luz'); const b = (n: string | RegExp) => page.getByRole('button', { name: n }).first(), ficha = page.getByRole('region', { name: 'Información' });
+  await b(/^E2, Caja/).click(); await expect(ficha.getByText('Cables que llegan')).toBeVisible(); await expect(ficha.getByText(/No está en el plano|no está en el plano/)).toBeVisible(); await ficha.locator('.uniones .detalle').last().click(); await expect(ficha.getByText('Cables que pasan')).toBeVisible();
+  await ficha.getByRole('button', { name: 'Cerrar panel' }).click(); await b('Lista').click(); await ficha.getByRole('button', { name: /^E6\s*Enchufe/ }).click(); await ficha.getByRole('button', { name: 'Schuko doble 16 A' }).click(); await expect(ficha.getByLabel('Modelo elegido')).toHaveValue('Schuko doble 16 A');
+  await guardado(page); expect((await leerProyecto(page)).electricos.some((e: any) => e.equipo === 'Schuko doble 16 A')).toBe(true);
+  await ficha.getByRole('button', { name: 'Medir hasta otra pieza' }).click(); await b(/^E2, Caja/).click(); await expect(ficha.getByText('En línea recta')).toBeVisible();
+  await b('Agua').click(); await b('Lista').click(); await ficha.getByRole('button', { name: /Codo/ }).first().click(); await expect(ficha.getByText('Material', { exact: true })).toBeVisible(); await expect(ficha.getByText('90°')).toBeVisible();
+});
+
 test('rayos X: tocar un cable avisa y se puede poner sobre una foto', async ({ page }) => {
   await crear(page, true); await ir(page, 'rayosx'); const z = page.locator('.pared svg'), l = z.locator('polyline').first(); await expect(l).toBeAttached();
   const q = await l.evaluate((e) => { const g = e as SVGPolylineElement, a = g.points[0], b = g.points[1], m = g.getScreenCTM()!; return new DOMPoint((a.x + b.x) / 2, (a.y + b.y) / 2).matrixTransform(m).toJSON(); });

@@ -21,6 +21,7 @@ Copiloto para planificar y seguir la reforma de tu casa: plano 2D y 3D, electric
 | **Fontanería** | Agua fría, caliente y desagües, diámetros, pendientes, distancias a la bajante, materiales |
 | **Presupuesto** | Partidas desde el plano, «lo hago yo», mensaje para pedir precio a cada gremio y comparación de lo que contestan, gastos reales, CSV y PDF |
 | **Materiales** | Todo lo necesario para terminar la obra, en rollos, sacos y cajas enteros: cable por color, tubo, cajas, enchufes, protecciones, fontanería, azulejo, adhesivo, pintura, suelo y rodapié. Importa tarifas y presupuestos. [Cómo se calcula](docs/MATERIALES.md) |
+| **Instalaciones** | La casa sin muebles, con los cables y tubos a la vista, cada pieza numerada (E1, F1…), las distancias entre codos, tes, cajas y enchufes, y una ficha al tocar cada cosa: cables que pasan, sección, material, diámetro y espesor |
 | **Rayos X** | Cada pared de frente con sus cables y tubos según el plano, medidas para marcar, comprobación de un punto antes de taladrar y la misma vista sobre una foto de la pared |
 | **Obra** | Pantalla «Hoy» con una tarea cada vez (pasos, herramientas, material y foto), fases, tareas con dependencias, listas de pasos, calendario, fotos y comparador |
 | **Copiloto** | Preguntas sobre tus documentos, tu proyecto y la guía incluida, con citas, nivel de confianza y avisos de riesgo. Si no hay fuentes, dice «No lo sé» |

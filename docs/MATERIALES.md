@@ -10,7 +10,8 @@ La lista está en Presupuesto, «Materiales». Sale del plano (`src/dominio/mate
 | Mecanismos, cajas y luces | Los colocados en el plano |
 | Protecciones | Un automático por circuito y un diferencial por cada cinco |
 | Tubo de agua | Lo dibujado más la bajada a cada aparato, más un 10 %. El mismo tubo se compra junto para fría y caliente |
-| Codos | Giros del dibujo más uno por toma |
+| Cable y corrugado | Los tramos del esquema de instalaciones: del cuadro a la caja de cada habitación y de la caja a cada punto, por el techo |
+| Codos y tes de agua | Los del esquema de instalaciones, con las bajadas a cada toma |
 | Azulejo y baldosa | Superficie más un 10 % |
 | Adhesivo | 5 kg/m² ([ficha](https://www.holcim.es/sites/spain/files/documents/tector_cola_plus.pdf)) |
 | Mortero de juntas | [Fórmula de Sika](https://esp.sika.com/dam/dms/es01/s/sikaceram_-650_classic.pdf), para piezas de 30 × 60 cm |
@@ -19,7 +20,7 @@ La lista está en Presupuesto, «Materiales». Sale del plano (`src/dominio/mate
 | Pintura | Dos manos, 10 m² por litro ([ficha: 10 a 14](https://msp.images.akzonobel.com/prd/dh/eesbru/documents/j498_pinturas_techos_es_2023.pdf)) |
 | Rodapié | Perímetro menos pasos de puerta, más un 10 % |
 
-Son **supuestos sin contrastar**, y así se indican: cajas de registro (una por habitación), conectores, derivaciones, abrazaderas, yeso para rozas, silicona, espuma, cinta e imprimación.
+Son **supuestos sin contrastar**, y así se indican: cajas de registro (una por habitación con varios puntos y alguna más si tiene muchos), conectores, abrazaderas, yeso para rozas, silicona, espuma, cinta e imprimación.
 
 No incluye herramientas, electrodomésticos, termo, muebles sueltos, falsos techos ni nivelación de suelos. Si falta algo en el plano, la lista lo avisa arriba.
 

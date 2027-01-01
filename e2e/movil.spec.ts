@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { crear, ir, leerProyecto } from './util';
 
-const VISTAS = ['resumen', 'plano', '3d', 'electricidad', 'fontaneria', 'presupuesto', 'presupuesto/compras', 'presupuesto/muebles', 'presupuesto/gremios', 'rayosx', 'obra', 'documentos', 'ajustes'];
+const VISTAS = ['resumen', 'plano', '3d', 'electricidad', 'fontaneria', 'presupuesto', 'presupuesto/compras', 'presupuesto/muebles', 'presupuesto/gremios', 'instalaciones/luz', 'instalaciones/agua', 'rayosx', 'obra', 'documentos', 'ajustes'];
 test('ninguna pantalla se desborda a lo ancho', async ({ page }) => {
   await crear(page, true);
   for (const v of VISTAS) { await ir(page, v); await page.waitForTimeout(300); expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.getElementById('vista')!.scrollWidth) - screen.width), v).toBeLessThanOrEqual(0); expect(await page.evaluate(() => innerWidth), v).toBe(page.viewportSize()!.width); }

@@ -1,7 +1,7 @@
 /** Lo que hay en cada pared, vista de frente desde dentro de la habitación: medidas para marcar y zonas donde no taladrar. */
 import { COLOR_RED, ELECTRICOS, NOMBRE_RED } from './catalogo';
 import { tramos } from './diseno';
-import { cadena } from './electricidad';
+import { esquemaDe } from './esquema';
 import { dist, estanciaEn, proyectar } from './geometria';
 import { DATOS_CIRCUITO } from './normativa';
 import { CIRCUITOS, type Electrico, type Estancia, type Proyecto, type Punto } from './tipos';
@@ -28,7 +28,7 @@ function subida(x: number, y: number, huecos: Hueco2[], L: number): number {
   return x;
 }
 export function carasDe(p: Proyecto, sala: Estancia): CaraPared[] {
-  const paredes = p.paredes.filter((w) => w.estado !== 'demoler'), H = p.vivienda.alturaTecho, r: CaraPared[] = [];
+  const paredes = p.paredes.filter((w) => w.estado !== 'demoler'), H = p.vivienda.alturaTecho, red = esquemaDe(p, 'E'), r: CaraPared[] = [];
   for (const [p0, p1] of lados(sala)) {
     const L = dist(p0, p1); if (L < 0.3) continue;
     const [t] = tramos({ ...sala, puntos: sala.puntos }, p).filter((s) => proyectar({ x: (s.a.x + s.b.x) / 2, y: (s.a.y + s.b.y) / 2 }, p0, p1).d < 0.1 && Math.abs((s.u.x * (p1.x - p0.x) + s.u.y * (p1.y - p0.y)) / L) > 0.98).sort((a, b) => b.L - a.L); if (!t) continue;
@@ -44,8 +44,14 @@ export function carasDe(p: Proyecto, sala: Estancia): CaraPared[] {
       return [{ id: e.id, e, x: lim(X(e)), y: e.altura, nombre: ELECTRICOS[e.tipo].nombre, color: e.circuito ? DATOS_CIRCUITO[e.circuito].color : '#4b5d64', detras: fuera(e) > grueso / 2 || (estanciaEn(e, p.estancias) ?? sala).id !== sala.id && fuera(e) > 0 }];
     });
     const lineas: Linea[] = [];
-    // El plano lleva los cables por el techo y los baja en vertical a cada mecanismo.
-    for (const c of CIRCUITOS) { const ids = new Set(cadena(p, c).map((e) => e.id)); for (const m of marcas) if (ids.has(m.id)) { const x = subida(m.x, m.y, huecos, L), de = { clase: 'cable' as const, color: DATOS_CIRCUITO[c].color, nombre: `Cable: ${DATOS_CIRCUITO[c].nombre.toLowerCase()}` }; if (x !== m.x) lineas.push({ ...de, a: { x: m.x, y: m.y }, b: { x, y: m.y } }); lineas.push({ ...de, a: { x, y: m.y }, b: { x, y: H } }); } }
+    // Cada punto recibe su cable desde el techo. También bajan los de los interruptores y los de las cajas, aunque no estén dibujadas.
+    for (const c of CIRCUITOS) {
+      const suyos = red.tramos.filter((t) => t.conductos?.some((k) => k.circuito === c)), baja = (x0: number, y0: number) => {
+        const x = subida(x0, y0, huecos, L), de = { clase: 'cable' as const, color: DATOS_CIRCUITO[c].color, nombre: `Cable: ${DATOS_CIRCUITO[c].nombre.toLowerCase()}` };
+        if (x !== x0) lineas.push({ ...de, a: { x: x0, y: y0 }, b: { x, y: y0 } }); lineas.push({ ...de, a: { x, y: y0 }, b: { x, y: H } });
+      };
+      for (const id of new Set(suyos.flatMap((t) => [t.a, t.b]))) { const m = marcas.find((q) => q.id === id), q = red.piezas.find((z) => z.id === id)!; if (m) baja(m.x, m.y); else if (q.supuesta && enPared(q.pos)) baja(lim(X(q.pos)), q.pos.z); }
+    }
     for (const tb of p.tuberias) {
       const pon = (q: Punto, z: Punto, y0: number, y1: number) => { if (Math.max(y0, y1) < 0) return; lineas.push({ clase: 'tubo', a: { x: lim(X(q)), y: Math.max(0, y0) }, b: { x: lim(X(z)), y: Math.min(H, y1) }, color: COLOR_RED[tb.red], nombre: NOMBRE_RED[tb.red] }); };
       tb.puntos.slice(1).forEach((z, i) => { const q = tb.puntos[i]; if (Math.abs(X(z) - X(q)) > 0.1 && Math.abs(fuera(q)) < grueso + 0.22 && Math.abs(fuera(z)) < grueso + 0.22 && fuera(q) > -0.22 && fuera(z) > -0.22 && Math.max(X(q), X(z)) > 0 && Math.min(X(q), X(z)) < L) pon(q, z, tb.altura, tb.altura); });

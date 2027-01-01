@@ -1,5 +1,6 @@
 /** Cálculos y revisión orientativa de la instalación eléctrica. Monofásica, cobre. */
 import type { Aviso } from './avisos';
+import { esquemaDe, recorrido } from './esquema';
 import { distPoligono, estanciaEn, hayParedEntre, medirEstancia, rectangulo, redondear } from './geometria';
 import { AUTOMATICOS, CAIDA_MAX_PCT, DATOS_CIRCUITO, FUENTES, INTENSIDAD_ADMISIBLE, puntosMinimos, SECCIONES, VOLUMEN2_M, VOLUMEN_ALTURA_M } from './normativa';
 import { CIRCUITOS, type Circuito, type CodigoCircuito, type Electrico, type Proyecto } from './tipos';
@@ -67,13 +68,11 @@ export function sugerirCircuito(p: Proyecto, e: Pick<Electrico, 'tipo' | 'x' | '
 export const puntosDe = (p: Proyecto, c: CodigoCircuito) =>
   p.electricos.filter((e) => e.circuito === c && (e.tipo === 'luz' || e.tipo === 'enchufe' || e.tipo === 'toma25'));
 
-/** Recorrido supuesto: sube del cuadro al techo, va en ángulo recto y baja al punto. */
-export function longitudEstimada(p: Proyecto, c: CodigoCircuito): number | null {
-  const cuadro = p.electricos.find((e) => e.tipo === 'cuadro');
-  const pts = puntosDe(p, c);
+/** Lo que mide el cable del cuadro al punto más lejano, pasando por las cajas del esquema. */
+export function longitudEstimada(p: Proyecto, c: CodigoCircuito, x = esquemaDe(p, 'E')): number | null {
+  const cuadro = p.electricos.find((e) => e.tipo === 'cuadro'), pts = puntosDe(p, c);
   if (!cuadro || !pts.length) return null;
-  const h = p.vivienda.alturaTecho;
-  return redondear(Math.max(...pts.map((e) => Math.abs(e.x - cuadro.x) + Math.abs(e.y - cuadro.y) + Math.max(0, h - cuadro.altura) + Math.max(0, h - e.altura))), 1);
+  return redondear(Math.max(...pts.map((e) => recorrido(x, cuadro.id, e.id) ?? 0)), 1);
 }
 
 export function resumenCircuito(p: Proyecto, c: Circuito) {
@@ -126,19 +125,6 @@ export function revisarElectricidad(p: Proyecto): Aviso[] {
       return hay < n ? [`${n - hay} de ${c}`] : [];
     });
     if (faltan.length) r.push({ id: `min-${est.id}`, nivel: 'info', texto: `${est.nombre}: faltan puntos respecto al mínimo (${faltan.join(', ')}).`, consejo: 'Son los mínimos para una instalación nueva. Si solo reformas una parte, pregunta a tu instalador qué se aplica.', fuente: FUENTES.bt25, elemento: { col: 'estancias', id: est.id } });
-  }
-  return r;
-}
-
-/** Orden de los puntos encadenados por cercanía desde el cuadro. */
-export function cadena(p: Proyecto, c: CodigoCircuito): Electrico[] {
-  const cuadro = p.electricos.find((e) => e.tipo === 'cuadro');
-  if (!cuadro) return [];
-  const r = [cuadro], resto = [...puntosDe(p, c)];
-  while (resto.length) {
-    const a = r[r.length - 1];
-    resto.sort((x, y) => Math.abs(x.x - a.x) + Math.abs(x.y - a.y) - Math.abs(y.x - a.x) - Math.abs(y.y - a.y));
-    r.push(resto.shift()!);
   }
   return r;
 }

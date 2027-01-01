@@ -20,9 +20,10 @@ describe('materiales de la obra', () => {
     expect(de(p, 'cable-2.5-neutro')!.neto).toBe(6.9); expect(de(p, 'corrugado-20')!.neto).toBe(6.9);
   });
   it('cuenta la bajada al interruptor con fase y retorno, sin neutro', () => {
+    // La caja va sobre el interruptor, 30 cm bajo el techo: 4,3 m desde el cuadro, 0,7 al interruptor y 1,3 a la luz.
     const p = proyectoVacio(DATOS_NUEVO); p.vivienda.alturaTecho = 2.5;
     p.electricos = [punto('c', 'cuadro', 0, 1.5, null), punto('l', 'luz', 2, 2.5, 'C1'), punto('i', 'interruptor', 3, 1.5, 'C1')];
-    expect(metrosCircuito(p, 'C1')).toMatchObject({ tubo: 5, cable: { fase: 7, neutro: 3, tierra: 3 } });
+    expect(metrosCircuito(p, 'C1')).toMatchObject({ tubo: 6.3, cable: { fase: 7, neutro: 5.6, tierra: 5.6 } });
   });
   it('cuenta lo colocado en el plano', () => {
     const p = ejemplo(), n = (t: string) => p.electricos.filter((e) => e.tipo === t).length;

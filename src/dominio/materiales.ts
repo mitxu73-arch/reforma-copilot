@@ -2,13 +2,12 @@
  * Material necesario para terminar la obra, medido sobre el plano.
  * Cada línea explica su cálculo y se redondea a envases enteros.
  */
-import { cadena, puntosDe } from './electricidad';
-import { conectados } from './fontaneria';
+import { esquemaDe, type Clase } from './esquema';
 import { NOMBRE_RED } from './catalogo';
-import { cocinasDe, dist, longitud, mediciones, redondear, type Medicion } from './geometria';
+import { cocinasDe, dist, mediciones, redondear, type Medicion } from './geometria';
 import { APARATOS, DATOS_CIRCUITO, FUENTES } from './normativa';
 import { CONSUMOS, PRECIOS, SUPUESTOS_OBRA as S, type Referencia } from './referencias';
-import { CIRCUITOS, type CodigoCircuito, type Electrico, type Gremio, type Mueble, type Proyecto, type Punto, type Red } from './tipos';
+import { CIRCUITOS, type CodigoCircuito, type Electrico, type Gremio, type Mueble, type Proyecto, type Red } from './tipos';
 
 export interface LineaMaterial {
   clave: string; gremio: Gremio; nombre: string;
@@ -33,39 +32,23 @@ export const huecosFinales = (p: Proyecto) => {
 };
 
 const ELEC = ['ele-circuitos', 'ele-enchufes', 'ele-luces'], AGUA = ['fon-bano', 'fon-cocina', 'fon-desagues'];
-const manhattan = (a: Punto, b: Punto) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
 export interface MetrosCircuito { codigo: CodigoCircuito; tubo: number; cable: { fase: number; neutro: number; tierra: number }; bajadas: number }
 
-/**
- * Metros por circuito, sin margen: por el techo en ángulo recto, con bajada a cada punto.
- * En C1 se suma la bajada a cada interruptor, que lleva fase y retorno pero no neutro ni tierra.
- */
-export function metrosCircuito(p: Proyecto, codigo: CodigoCircuito): MetrosCircuito | null {
-  const l = cadena(p, codigo), h = p.vivienda.alturaTecho;
-  if (l.length < 2) return null;
-  const baja = (e: Electrico) => Math.max(0, h - e.altura);
-  const bajadas = l.reduce((s, e) => s + baja(e), 0), tubo = l.slice(1).reduce((s, e, i) => s + manhattan(l[i], e), 0) + bajadas;
-  const r = { codigo, tubo, cable: { fase: tubo, neutro: tubo, tierra: tubo }, bajadas };
-  if (codigo !== 'C1') return r;
-  const luces = puntosDe(p, 'C1');
-  for (const m of p.electricos.filter((e) => e.tipo === 'interruptor' || e.tipo === 'conmutador')) {
-    const d = Math.min(...luces.map((x) => manhattan(m, x))) + baja(m);
-    r.tubo += d; r.bajadas += baja(m); r.cable.fase += d * (m.tipo === 'conmutador' ? 3 : 2);
+/** Metros por circuito, sin margen: los del esquema, del cuadro a las cajas y de cada caja a sus puntos. */
+export function metrosCircuito(p: Proyecto, codigo: CodigoCircuito, x = esquemaDe(p, 'E')): MetrosCircuito | null {
+  const r = { codigo, tubo: 0, cable: { fase: 0, neutro: 0, tierra: 0 }, bajadas: 0 };
+  for (const t of x.tramos) for (const c of t.conductos ?? []) if (c.circuito === codigo) {
+    r.tubo += t.largo; r.bajadas += t.vertical;
+    for (const h of c.hilos) r.cable[h.uso === 'neutro' || h.uso === 'tierra' ? h.uso : 'fase'] += t.largo * h.n;
   }
-  return r;
+  return r.tubo ? r : null;
 }
-export const metrosTubo = (p: Proyecto) => Math.ceil(CIRCUITOS.reduce((s, c) => s + (metrosCircuito(p, c)?.tubo ?? 0), 0) * S.margenCable);
+export const metrosTubo = (p: Proyecto) => { const x = esquemaDe(p, 'E'); return Math.ceil(CIRCUITOS.reduce((s, c) => s + (metrosCircuito(p, c, x)?.tubo ?? 0), 0) * S.margenCable); };
 
 /** Tomas de agua y desagües que necesita cada aparato dibujado. */
 const aparatos = (p: Proyecto) => p.muebles.filter((m) => m.tipo in APARATOS);
 const redesDe = (m: Mueble): Red[] => [...(APARATOS[m.tipo].fria ? ['fria' as const] : []), ...(APARATOS[m.tipo].caliente ? ['caliente' as const] : []), 'desague'];
-
-/** Cambios de dirección en el dibujo: cada uno es un codo. */
-const giros = (pts: Punto[]) => pts.slice(1, -1).filter((b, i) => {
-  const a = pts[i], c = pts[i + 2], ang = Math.abs(Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(b.y - a.y, b.x - a.x)) * (180 / Math.PI);
-  return Math.min(ang, 360 - ang) > 20;
-}).length;
 
 export function materialesObra(p: Proyecto): LineaMaterial[] {
   const r: LineaMaterial[] = [], tiene = (a: Proyecto['alcance'][number]) => p.alcance.includes(a);
@@ -106,8 +89,8 @@ export function materialesObra(p: Proyecto): LineaMaterial[] {
 
   // Electricidad
   if (tiene('electricidad')) {
-    const cs = p.circuitos.flatMap((c) => { const m = metrosCircuito(p, c.codigo); return m ? [{ ...m, seccion: c.seccion, diametro: DATOS_CIRCUITO[c.codigo].tubo }] : []; });
-    const M = S.margenCable, nota = `más un ${pct(M)} de margen. Recorrido supuesto por el techo: mídelo antes de comprar.`;
+    const red = esquemaDe(p, 'E'), cs = p.circuitos.flatMap((c) => { const m = metrosCircuito(p, c.codigo, red); return m ? [{ ...m, seccion: c.seccion, diametro: DATOS_CIRCUITO[c.codigo].tubo }] : []; });
+    const M = S.margenCable, nota = `más un ${pct(M)} de margen. Recorrido supuesto: del cuadro a la caja de cada habitación y de la caja a cada punto, por el techo. Mídelo antes de comprar.`;
     for (const s of [...new Set(cs.map((c) => c.seccion))].sort((a, b) => a - b)) for (const [hilo, nombre] of [['fase', 'negro o marrón (fase y retornos)'], ['neutro', 'azul (neutro)'], ['tierra', 'amarillo-verde (tierra)']] as const) {
       const de = cs.filter((c) => c.seccion === s), m = de.reduce((x, c) => x + c.cable[hilo], 0);
       pon('electricidad', `cable-${s}-${hilo}`, `Cable H07V-K ${s.toLocaleString('es-ES')} mm² ${nombre}`, m * M, 'm', `${de.map((c) => c.codigo).join(' y ')}: ${nf(m, 0)} m ${nota}`, ELEC, { ref: `cable-${s}`, formato: 'rollo', envase: rollo(m * M) });
@@ -122,8 +105,8 @@ export function materialesObra(p: Proyecto): LineaMaterial[] {
     pon('electricidad', 'mec-interruptor', 'Interruptor con tecla y marco', n('interruptor'), 'ud', dib, ELEC, { ref: 'interruptor' });
     pon('electricidad', 'mec-conmutador', 'Conmutador con tecla y marco', n('conmutador'), 'ud', dib, ELEC);
     pon('electricidad', 'mec-cajas', 'Caja de empotrar para mecanismo', mec, 'ud', 'Una por enchufe, interruptor, conmutador y toma de cocina.', ELEC, { ref: 'caja-mecanismo' });
-    const cargas = p.electricos.filter((e) => ['luz', 'enchufe', 'toma25'].includes(e.tipo)).length, cajas = Math.max(n('caja'), cs.length ? p.estancias.length : 0);
-    pon('electricidad', 'mec-registro', 'Caja de registro con tapa', cajas, 'ud', n('caja') >= p.estancias.length ? dib : 'Supuesto: una por habitación. Coloca las reales en el plano si llevas más.', ELEC);
+    const cargas = p.electricos.filter((e) => ['luz', 'enchufe', 'toma25'].includes(e.tipo)).length, cajas = red.piezas.filter((q) => q.clase === 'caja'), supuestas = cajas.filter((q) => q.supuesta).length;
+    pon('electricidad', 'mec-registro', 'Caja de registro con tapa', cajas.length, 'ud', supuestas ? 'Supuesto: una por habitación con varios puntos y alguna más si tiene muchos. Coloca las reales en el plano si llevas otras.' : dib, ELEC);
     pon('electricidad', 'conectores', 'Conector o regleta de empalme', cargas * S.conectoresPorPunto, 'ud', 'Supuesto: tres por punto, uno para cada conductor.', ELEC, { formato: 'caja', envase: 50 });
     pon('electricidad', 'luminarias', 'Lámpara o plafón', n('luz'), 'ud', 'Uno por punto de luz. En el baño, elige una apta para su volumen.', ELEC);
     const roza = cs.reduce((s, c) => s + c.bajadas, 0);
@@ -143,24 +126,24 @@ export function materialesObra(p: Proyecto): LineaMaterial[] {
 
   // Fontanería
   if (tiene('fontaneria')) {
-    const ap = aparatos(p), agua = p.tuberias.filter((t) => t.red !== 'desague'), de = (red: Red) => ap.filter((m) => redesDe(m).includes(red)).length;
+    const ap = aparatos(p), agua = p.tuberias.filter((t) => t.red !== 'desague'), de = (red: Red) => ap.filter((m) => redesDe(m).includes(red)).length, red = esquemaDe(p, 'F');
+    const piezas = (clase: Clase, desague: boolean) => red.piezas.filter((q) => q.clase === clase && (q.red === 'desague') === desague).length;
     const grupos = new Map<string, { redes: Set<Red>; material: string; diametro: number; m: number; bajadas: number }>();
-    for (const t of p.tuberias) {
+    for (const t of red.tramos) {
       // El mismo tubo sirve para fría y caliente: se compra junto.
-      const k = `${t.red === 'desague' ? 'desague' : 'agua'}-${t.material}-${t.diametro}`, g = grupos.get(k) ?? { redes: new Set<Red>(), material: t.material, diametro: t.diametro, m: 0, bajadas: 0 };
-      g.redes.add(t.red); g.m += longitud(t.puntos); if (t.red !== 'desague') g.bajadas += conectados(t, p).length * Math.abs(t.altura - S.tomaAguaM);
-      grupos.set(k, g);
+      const a = t.agua!, k = `${a.red === 'desague' ? 'desague' : 'agua'}-${a.material}-${a.diametro}`, g = grupos.get(k) ?? { redes: new Set<Red>(), material: a.material, diametro: a.diametro, m: 0, bajadas: 0 };
+      g.redes.add(a.red); g.m += t.largo - t.vertical; g.bajadas += t.vertical; grupos.set(k, g);
     }
     for (const [k, g] of grupos) {
       const total = (g.m + g.bajadas) * S.margenTubo;
       const f = g.material === 'PVC' ? { formato: 'barra', envase: 3 } : g.material === 'cobre' ? { formato: 'barra', envase: 5 } : { formato: 'rollo', envase: g.diametro === 20 ? 25 : rollo(total) };
-      pon('fontaneria', `tubo-${k}`, `Tubo ${g.material} ${g.diametro} mm, ${[...g.redes].map((x) => NOMBRE_RED[x].toLowerCase()).join(' y ')}`, total, 'm', `${nf(g.m)} m dibujados${g.bajadas ? ` y ${nf(g.bajadas)} m de bajadas a los aparatos` : ''}, más un ${pct(S.margenTubo)}.`, AGUA, { ref: `${g.material}-${g.diametro}`, ...f });
+      pon('fontaneria', `tubo-${k}`, `Tubo ${g.material} ${g.diametro} mm, ${[...g.redes].map((x) => NOMBRE_RED[x].toLowerCase()).join(' y ')}`, total, 'm', `${nf(g.m)} m de recorrido${g.bajadas ? ` y ${nf(g.bajadas)} m de bajadas a los aparatos` : ''}, más un ${pct(S.margenTubo)}.`, AGUA, { ref: `${g.material}-${g.diametro}`, ...f });
     }
     if (agua.length) {
-      const tomas = de('fria') + de('caliente'), g = agua.reduce((s, t) => s + giros(t.puntos), 0);
+      const tomas = de('fria') + de('caliente'), g = piezas('codo', false);
       const mat = [...new Set(agua.map((t) => t.material))].join(' o ');
-      pon('fontaneria', 'codos-agua', `Codo de agua para ${mat}`, g + tomas, 'ud', `${g} giros dibujados y uno por cada una de las ${tomas} tomas. Elige el diámetro de cada tramo.`, AGUA);
-      pon('fontaneria', 'tes-agua', `Te de derivación para ${mat}`, Math.max(0, tomas - 2), 'ud', 'Supuesto: una por toma menos la última de cada red. Con colectores no hacen falta.', AGUA);
+      pon('fontaneria', 'codos-agua', `Codo de agua para ${mat}`, g, 'ud', 'Los del esquema de instalaciones, con las bajadas a cada toma. Allí ves el diámetro de cada uno.', AGUA);
+      pon('fontaneria', 'tes-agua', `Te de derivación para ${mat}`, red.piezas.filter((q) => q.clase === 'te' && q.red !== 'desague').reduce((s, q) => s + (q.nombre === 'Doble te' ? 2 : 1), 0), 'ud', 'Las del esquema de instalaciones. Con colectores no hacen falta.', AGUA);
       pon('fontaneria', 'codo-placa', 'Codo con placa para fijar la toma a la pared', tomas, 'ud', 'Uno por toma de agua fría o caliente.', AGUA);
       const humedos = p.estancias.filter((e) => e.tipo === 'bano').length + cocinasDe(p).length;
       pon('fontaneria', 'llave-corte', 'Llave de corte empotrada', humedos * 2, 'ud', 'Una de fría y otra de caliente por baño y cocina.', AGUA);
@@ -168,18 +151,18 @@ export function materialesObra(p: Proyecto): LineaMaterial[] {
       pon('fontaneria', 'llaves', 'Llave de escuadra', conLlave, 'ud', 'Una por toma de lavabo, bidé, fregadero, inodoro, lavadora y lavavajillas.', AGUA, { ref: 'escuadra' });
       const lat = ap.filter((m) => ['lavabo', 'bide', 'fregadero', 'inodoro'].includes(m.tipo)).reduce((s, m) => s + redesDe(m).length - 1, 0);
       pon('fontaneria', 'latiguillos', 'Latiguillo flexible', lat, 'ud', 'Uno por llave de lavabo, bidé, fregadero e inodoro. Muchos grifos ya lo traen.', AGUA, { ref: 'latiguillo' });
-      const cal = agua.filter((t) => t.red === 'caliente').reduce((s, t) => s + longitud(t.puntos), 0);
-      pon('fontaneria', 'coquilla', 'Coquilla aislante para agua caliente', cal * S.margenTubo, 'm', `Longitud de agua caliente dibujada más un ${pct(S.margenTubo)}.`, AGUA, { formato: 'tira', envase: 2 });
+      const cal = red.tramos.filter((t) => t.agua!.red === 'caliente').reduce((s, t) => s + t.largo, 0);
+      pon('fontaneria', 'coquilla', 'Coquilla aislante para agua caliente', cal * S.margenTubo, 'm', `Longitud de agua caliente más un ${pct(S.margenTubo)}.`, AGUA, { formato: 'tira', envase: 2 });
       pon('fontaneria', 'teflon', 'Rollo de teflón o sellador de roscas', Math.ceil(tomas / 8), 'ud', 'Supuesto: uno cada ocho tomas.', AGUA);
     }
     const des = p.tuberias.filter((t) => t.red === 'desague');
     if (des.length) {
-      pon('fontaneria', 'codos-pvc', 'Codo de PVC para desagüe', des.reduce((s, t) => s + giros(t.puntos), 0) + de('desague'), 'ud', 'Giros dibujados más uno por aparato. Elige el diámetro de cada tramo.', AGUA);
-      pon('fontaneria', 'deriv-pvc', 'Derivación de PVC', Math.max(0, de('desague') - 1), 'ud', 'Supuesto: una por aparato menos el último.', AGUA);
+      pon('fontaneria', 'codos-pvc', 'Codo de PVC para desagüe', piezas('codo', true) + de('desague'), 'ud', 'Los del esquema de instalaciones más uno por aparato.', AGUA);
+      pon('fontaneria', 'deriv-pvc', 'Derivación de PVC', piezas('te', true), 'ud', 'Las del esquema de instalaciones.', AGUA);
       pon('fontaneria', 'sifones', 'Sifón', ap.filter((m) => ['lavabo', 'bide', 'fregadero', 'lavadora', 'lavavajillas'].includes(m.tipo)).length, 'ud', 'Uno por lavabo, bidé, fregadero, lavadora y lavavajillas. No pongas dos sifones seguidos.', AGUA);
       pon('fontaneria', 'cola-pvc', 'Adhesivo para PVC', 1, 'ud', 'Un bote para toda la instalación.', AGUA);
     }
-    if (p.tuberias.length) pon('fontaneria', 'abrazaderas', 'Abrazadera para tubo', Math.ceil(p.tuberias.reduce((s, t) => s + longitud(t.puntos), 0) * S.abrazaderasPorM), 'ud', 'Supuesto: una por metro. Elige el diámetro de cada tramo.', AGUA);
+    if (p.tuberias.length) pon('fontaneria', 'abrazaderas', 'Abrazadera para tubo', Math.ceil(red.tramos.reduce((s, t) => s + t.largo, 0) * S.abrazaderasPorM), 'ud', 'Supuesto: una por metro. Elige el diámetro de cada tramo.', AGUA);
   }
   if (tiene('bano')) {
     const c = (...t: string[]) => p.muebles.filter((m) => t.includes(m.tipo)).length, d = 'Según los aparatos del plano.';
