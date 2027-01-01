@@ -190,8 +190,8 @@ test('película: se graba, se ve y se guarda', async ({ page }) => {
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Guardar la película' }).click()]); expect(d.suggestedFilename()).toMatch(/-reforma\.(mp4|webm)$/); expect(readFileSync(await d.path()).length).toBeGreaterThan(100_000);
 });
 
-test('gafas: se eligen, se pasea sin sensor y se sale', async ({ page }) => {
+test('gafas: aviso sin sensor; paseo sin gafas y salir', async ({ page }) => {
   test.slow(); await crear(page, true); await ir(page, '3d'); await page.getByRole('button', { name: 'Pasear con gafas 3D' }).click({ timeout: 40_000 }); await page.getByRole('button', { name: /^Con el móvil/ }).click(); await expect(page.getByText('Aquí no llega el movimiento del móvil')).toBeVisible({ timeout: 30_000 });
-  await page.getByRole('button', { name: /^Probar sin gafas/ }).click(); await expect(page.locator('.engafas')).toBeVisible(); await expect(page.locator('.barrab')).toHaveCount(0); await page.waitForTimeout(4000);
+  await page.getByRole('button', { name: /^Pasear sin gafas/ }).click(); await expect(page.locator('.engafas')).toBeVisible(); await expect(page.locator('.barrab')).toHaveCount(0); await page.waitForTimeout(4000);
   await page.getByRole('button', { name: 'Salir' }).click(); await expect(page.locator('.engafas')).toHaveCount(0); await expect(page.locator('.barrab')).toBeVisible();
 });

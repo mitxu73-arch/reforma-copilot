@@ -13,6 +13,10 @@ Sirven las de cartón o plástico en las que se mete el teléfono. El móvil nec
 
 Si ves doble, ajusta en esa misma ventana la separación de las lentes.
 
+## Sin gafas
+
+Elige **Pasear sin gafas**: una sola imagen a pantalla completa. Arrastra con el dedo o mueve el móvil para mirar, y toca un círculo del suelo para ir hasta él.
+
 ## Con gafas independientes
 
 En Meta Quest y otras con navegador compatible con WebXR, abre la app en el navegador de las gafas y elige **Con las gafas que llevo puestas**. Señala un círculo con el mando y aprieta el gatillo. La palanca gira a saltos.
