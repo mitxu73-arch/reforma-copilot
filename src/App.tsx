@@ -2,6 +2,7 @@ import { Armchair, CalendarCheck, Droplets, FileText, FolderOpen, Home, LoaderCi
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { EN_CLAUDE } from './claude/plataforma';
+import { hayVuelta } from './claude/vuelta';
 import { AvisoNube } from './claude/AvisoNube';
 import { useAlmacen } from './datos/almacen';
 import { Barrera } from './ui/Barrera';
@@ -27,6 +28,7 @@ const VISTAS = [
   { id: 'documentos', nombre: 'Documentos', icono: FileText, C: Documentos }, { id: 'ajustes', nombre: 'Ajustes', icono: Settings, C: Ajustes },
 ] as const;
 const MOVIL = ['resumen', 'plano', '3d', 'obra'];
+if (hayVuelta()) location.hash = '#/3d';
 const leerRuta = () => location.hash.replace(/^#\/?/, '').split('/')[0] || 'resumen';
 
 const GUARDADO = { ok: 'Guardado', pendiente: 'Guardando…', error: 'No se ha podido guardar', conflicto: 'Abierto en otra pestaña' };

@@ -2,6 +2,7 @@
 import { Copy, Eye, Glasses, Smartphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useAlmacen } from '../../datos/almacen';
+import { apuntarVuelta, hayVuelta } from '../../claude/vuelta';
 import { Dialogo, Nota } from '../componentes';
 import type { Modo } from './Gafas';
 import { hayGafasXR, pedirMovimiento } from './movimiento';
@@ -12,11 +13,13 @@ export const lentesGuardadas = () => { try { const n = Number(localStorage.getIt
 export function EntrarGafas({ cerrar, entrar }: { cerrar: () => void; entrar: (m: Modo, o: { lentes: number; sinSensor: boolean; sesion?: XRSession }) => void }) {
   const avisar = useAlmacen((s) => s.avisar), [xr, setXr] = useState(false), [lentes, setLentes] = useState(lentesGuardadas), [estado, setEstado] = useState<'' | 'mirando' | 'no'>('');
   useEffect(() => { let vivo = true; const ua = navigator.userAgent, movil = /Mobile/.test(ua) && !/Quest|Pico|VR/.test(ua); if (!movil) void hayGafasXR().then((x) => { if (vivo) setXr(x); }); return () => { vivo = false; }; }, []);
+  const [vuelto] = useState(hayVuelta); useEffect(() => { if (vuelto) apuntarVuelta(null); }, [vuelto]);
   const poner = (n: number) => { setLentes(n); try { localStorage.setItem(CLAVE, String(n)); } catch { /* sin almacenamiento, vale para esta vez */ } };
   const conMovil = async () => { setEstado('mirando'); if (await pedirMovimiento()) entrar('visor', { lentes, sinSensor: false }); else setEstado('no'); };
   const conGafas = async () => { try { entrar('xr', { lentes, sinSensor: false, sesion: await navigator.xr!.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'hand-tracking'] }) }); } catch (x) { console.error(x); avisar('Las gafas no han dado permiso. Acéptalo cuando lo pregunten y prueba otra vez.', 'error'); } };
   const copiar = async () => { try { await navigator.clipboard.writeText(ENLACE!); avisar('Dirección copiada. Pégala en Chrome.'); } catch { avisar('No se ha podido copiar. Mantén pulsada la dirección para copiarla.', 'error'); } };
   return <Dialogo titulo="Pasear con gafas 3D" onCerrar={cerrar}>
+    {vuelto && estado === '' && <Nota><p>Ya tienes el permiso. Toca otra vez «Con el móvil dentro de unas gafas».</p></Nota>}
     <p>Entra en tu reforma a tamaño real. Gira la cabeza para mirar y, para moverte, mira un círculo del suelo hasta que se llene.</p>
     <div className="grandes una">
       {xr && <button onClick={() => void conGafas()}><Glasses size={26} aria-hidden /><strong>Con las gafas que llevo puestas</strong><span className="peq tenue">Meta Quest y otras gafas con navegador. También puedes señalar el círculo con el mando.</span></button>}

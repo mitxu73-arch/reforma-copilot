@@ -20,8 +20,10 @@ const FIJAR = 1.2, ALCANCE = 5.5;
 /** Dibuja la imagen de un ojo deformada al revés que la lente, para que a través de ella se vea recta. */
 class Lente {
   readonly rt: THREE.WebGLRenderTarget; private mat: THREE.ShaderMaterial; private escena = new THREE.Scene(); private camara = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); private malla: THREE.Mesh;
-  constructor(lado: number) {
-    this.rt = new THREE.WebGLRenderTarget(lado, lado, { type: THREE.HalfFloatType, samples: 4 });
+  constructor(lado: number, gl: THREE.WebGLRenderer) {
+    // Sin texturas de más precisión, algunos móviles dejarían la imagen en negro.
+    const fina = gl.extensions.has('EXT_color_buffer_float') || gl.extensions.has('EXT_color_buffer_half_float');
+    this.rt = new THREE.WebGLRenderTarget(lado, lado, { type: fina ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: 4 });
     this.mat = new THREE.ShaderMaterial({
       depthTest: false, depthWrite: false, uniforms: { tabla: { value: this.rt.texture }, centro: { value: new THREE.Vector2() }, escala: { value: 1 } },
       vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
@@ -60,7 +62,7 @@ export function Gafas({ k, p, e, modo, mirada, sala, ir, lentes, listo, sinSenso
   const est = useRef({ fase: 'luz' as 'quieto' | 'sale' | 'luz' | 'entra', t: 0, destino: null as Parada | null, mira: null as Parada | null, lleva: 0, giro: null as number | null, desde: { x: mirada.q.x, y: mirada.q.y } as Punto, a: { x: 0, y: mirada.giro }, lado: 1024, lento: 0, cuadros: 0, giroMando: false });
 
   useEffect(() => {
-    const s = new Sensor(), z = est.current, auto = gl.shadowMap.autoUpdate, lente = modo === 'visor' ? new Lente(z.lado) : null, quitar: (() => void)[] = []; let dedo: Punto | null = null;
+    const s = new Sensor(), z = est.current, auto = gl.shadowMap.autoUpdate, lente = modo === 'visor' ? new Lente(z.lado, gl) : null, quitar: (() => void)[] = []; let dedo: Punto | null = null;
     k.ocupado = true; gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; scene.add(t.base, t.marcas.grupo); t.base.position.set(z.desde.x, modo === 'xr' ? 0 : Math.min(OJOS, p.vivienda.alturaTecho - 0.2), z.desde.y); t.base.rotation.set(0, mirada.giro, 0); s.empezar();
     const el = gl.domElement, oye = (n: string, f: (ev: PointerEvent) => void) => { el.addEventListener(n, f as EventListener); quitar.push(() => el.removeEventListener(n, f as EventListener)); };
     // Tocar la pantalla (o el botón del visor) va directo a la marca. Sin sensor, se mira arrastrando.

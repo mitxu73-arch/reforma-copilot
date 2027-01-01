@@ -29,6 +29,7 @@ import { ENVOLVENTE } from './iluminacion';
 import { Minimapa } from './Minimapa';
 import { partesDe } from './muebles3d';
 import { EnMiFoto } from './EnMiFoto';
+import { hayVuelta } from '../../claude/vuelta';
 import { EntrarGafas } from './EntrarGafas';
 import { Gafas, type Modo } from './Gafas';
 
@@ -42,7 +43,7 @@ export default function Vista3D() {
   const s = useAlmacen(), p = s.proyecto!, c = useColores(), estilo = estiloDe(p), k = useRef(nuevoCompartido()).current;
   const [est, setEstado] = useState(() => (p.estancias.some((x) => x.id === ultima) ? ultima : '')), [hoja, setHoja] = useState<Hoja>(p.muebles.length ? null : 'disenar'), [andar, setAndar] = useState(false), [vuelta, setVuelta] = useState(0);
   const [paso, setPaso] = useState<number>(ULTIMO_PASO), [hora, setHora] = useState(13), [lamparas, setLamparas] = useState(false), [luz, setLuz] = useState(false), [agua, setAgua] = useState(false), [arriba, setArriba] = useState(false), [rodando, setRodando] = useState<{ x: number; t: string } | null>(null), [peli, setPeli] = useState<(Rodada & { url: string }) | null>(null), [musica, setMusica] = useState(true), [enFoto, setEnFoto] = useState(false), [llevando, setLlevando] = useState(false), [parte, setParte] = useState<Parte | null>(null), [prueba, setPrueba] = useState<string | null>(null), [previas, setPrevias] = useState<{ de: string; v: Record<string, string> }>({ de: '', v: {} }), [verMuebles, setVerMuebles] = useState(true), [altas, setAltas] = useState(false), [variante, setVariante] = useState(0);
-  const [foto, setFoto] = useState<{ avance: number; url?: string; blob?: Blob } | null>(null), [hecho, setHecho] = useState<Hecho[] | null>(null), [grupo, setGrupo] = useState<Grupo>('estar'), mando = useRef<Mando>({ av: 0, lat: 0 }), techos = useRef<THREE.Group>(null), muros = useRef<THREE.Group>(null), piezas = useRef<THREE.Group>(null), [apaisada, setApaisada] = useState(true), haciendo = useRef(false), zona = useRef<HTMLDivElement>(null), [eligiendo, setEligiendo] = useState(false), [gafas, setGafas] = useState<{ modo: Modo; lentes: number; sinSensor: boolean; cuenta: number } | null>(null);
+  const [foto, setFoto] = useState<{ avance: number; url?: string; blob?: Blob } | null>(null), [hecho, setHecho] = useState<Hecho[] | null>(null), [grupo, setGrupo] = useState<Grupo>('estar'), mando = useRef<Mando>({ av: 0, lat: 0 }), techos = useRef<THREE.Group>(null), muros = useRef<THREE.Group>(null), piezas = useRef<THREE.Group>(null), [apaisada, setApaisada] = useState(true), haciendo = useRef(false), zona = useRef<HTMLDivElement>(null), [eligiendo, setEligiendo] = useState(hayVuelta), [gafas, setGafas] = useState<{ modo: Modo; lentes: number; sinSensor: boolean; cuenta: number } | null>(null);
   const sel = s.seleccion?.col === 'muebles' ? p.muebles.find((m) => m.id === s.seleccion!.id) : undefined, sala = p.estancias.find((x) => x.id === est), dentro = !!sala;
   const setEst = (id: string) => { ultima = id; setEstado(id); setVuelta((n) => n + 1); s.seleccionar(null); };
   const e = useMemo(() => escenaEnPaso(p, paso), [p, paso]), verLuz = e.instalaciones && (luz || paso === 3), verAgua = e.instalaciones && (agua || paso === 3), verInst = verLuz || verAgua, fuera = useMemo(() => mueblesFuera(p), [p]), l = useMemo(() => limites({ ...p, fondo: null, muebles: p.muebles.filter((m) => !fuera.includes(m)) }), [p, fuera]);
@@ -108,12 +109,13 @@ export default function Vista3D() {
   // ---------- Gafas ----------
   const despierta = useRef<{ release: () => Promise<void> } | undefined>(undefined);
   const salirGafas = () => { setGafas(null); void k.gl?.xr.getSession()?.end().catch(() => {}); if (document.fullscreenElement) void document.exitFullscreen().catch(() => {}); void despierta.current?.release().catch(() => {}); despierta.current = undefined; setVuelta((n) => n + 1); };
+  const llenarPantalla = async () => { try { if (!document.fullscreenElement) await zona.current?.requestFullscreen({ navigationUI: 'hide' }); await (screen.orientation as unknown as { lock?: (x: string) => Promise<void> }).lock?.('landscape'); } catch { /* se sigue sin ello */ } };
   const entrarGafas = async (modo: Modo, o: { lentes: number; sinSensor: boolean; sesion?: XRSession }) => {
     setEligiendo(false); setHoja(null); s.seleccionar(null); setLuz(false); setAgua(false); if (!sala) setEst((p.estancias.find((x) => x.tipo === 'salon') ?? [...p.estancias].sort((a, b) => area(b.puntos) - area(a.puntos))[0]).id);
     if (modo === 'visor') {
       setGafas({ modo, lentes: o.lentes, sinSensor: o.sinSensor, cuenta: o.sinSensor ? 0 : 6 });
       // Con pantalla completa el móvil no se apaga ni enseña las barras. Si no se puede, se ve igual en la ventana.
-      try { await zona.current?.requestFullscreen({ navigationUI: 'hide' }); await (screen.orientation as unknown as { lock?: (x: string) => Promise<void> }).lock?.('landscape'); } catch { /* se sigue sin ello */ }
+      await llenarPantalla();
       despierta.current = await (navigator as { wakeLock?: { request: (t: 'screen') => Promise<{ release: () => Promise<void> }> } }).wakeLock?.request('screen').catch(() => undefined);
     } else if (o.sesion && k.gl) {
       o.sesion.addEventListener('end', () => { setGafas(null); setVuelta((n) => n + 1); }); k.gl.xr.setReferenceSpaceType('local-floor');
@@ -235,7 +237,7 @@ export default function Vista3D() {
         {dentro && andar && !panel && <div className="mandos">{boton('Avanzar', ArrowUp, { av: 1 }, 2, 1)}{boton('Izquierda', ArrowLeft, { lat: -1 }, 1, 2)}{boton('Retroceder', ArrowDown, { av: -1 }, 2, 2)}{boton('Derecha', ArrowRight, { lat: 1 }, 3, 2)}</div>}
         {!panel && !foto && !rodando && !sel && <div className="capas" role="group" aria-label="Ver instalaciones"><button aria-pressed={verLuz} onClick={() => capa('luz')}><Zap size={20} aria-hidden />Luz</button><button aria-pressed={verAgua} onClick={() => capa('agua')}><Droplets size={20} aria-hidden />Agua</button>{dentro && <a href={`#/rayosx/${est}`}><ScanLine size={20} aria-hidden />Rayos X</a>}{!dentro && <button aria-pressed={arriba} aria-label="Ver desde arriba" onClick={() => setArriba(!arriba)}><Grid2x2 size={20} aria-hidden />Arriba</button>}{p.estancias.length > 0 && <button aria-label="Pasear con gafas 3D" onClick={() => setEligiendo(true)}><Glasses size={20} aria-hidden />Gafas</button>}</div>}
         {gafas && <button className="btn salir" onClick={salirGafas}><X size={18} aria-hidden /> Salir</button>}
-        {gafas && gafas.cuenta > 0 && <button className="cuenta" onClick={() => setGafas({ ...gafas, cuenta: 0 })}><strong>{gafas.cuenta}</strong><span>Mete el móvil en las gafas, tumbado y con la pantalla hacia ti. Mira al frente.</span><small>Toca para empezar ya</small></button>}
+        {gafas && gafas.cuenta > 0 && <button className="cuenta" onClick={() => { void llenarPantalla(); setGafas({ ...gafas, cuenta: 0 }); }}><strong>{gafas.cuenta}</strong><span>Mete el móvil en las gafas, tumbado y con la pantalla hacia ti. Mira al frente.</span><small>Toca para empezar ya</small></button>}
         {!panel && !foto && !rodando && !sel && verInst && <Leyenda p={p} luz={verLuz} agua={verAgua} />}
         {dentro && !panel && !foto && !rodando && !verInst && !sel && <Minimapa k={k} p={p} est={est} ir={setEst} />}
         {fuera.length > 0 && !foto && !gafas && <div className="fuera" role="status"><span>{fuera.length === 1 ? `${ficha(fuera[0].tipo).nombre}: está fuera de la casa` : `${fuera.length} muebles están fuera de la casa`}</span><button className="btn pri" onClick={meter}>Meter dentro</button></div>}
